@@ -49,3 +49,8 @@ test('image principale : photo n°1 si elle existe, sinon le dessin', () => {
   assert.match(imagePrincipaleDuMot(MOTS.find(m => m.id === 'apchagi')), /apchagi-1\.jpg/);
   assert.match(imagePrincipaleDuMot(MOTS.find(m => m.id === 'hakdari')), /^<svg/);
 });
+
+test('tous les mots du jeu, du 8e keup au 9e dan, ont des photos du mannequin', () => {
+  for (const m of MOTS) assert.ok(aDesPhotos(m.id), m.id);
+  assert.equal(PHOTOS.length, MOTS.length);
+});
