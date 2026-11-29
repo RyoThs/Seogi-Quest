@@ -1,3 +1,4 @@
 node_modules/
 tests/e2e/captures/
 .DS_Store
+outils/mannequin/package/
