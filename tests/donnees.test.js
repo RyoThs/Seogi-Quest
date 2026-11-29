@@ -75,3 +75,20 @@ test('orthographe : plus aucune ancienne écriture dans les mots, explications e
     assert.doesNotMatch(m[champ], ancien, `${m.id} : ${champ} = ${m[champ]}`);
   for (const n of NIVEAUX) assert.doesNotMatch(n.poomsae, ancien, n.id);
 });
+
+test('passage de ceinture : blanche → jaune au 8e keup, puis chaque niveau part de la ceinture d\'avant', async () => {
+  const { passage } = await import('../js/donnees/niveaux.js');
+  assert.deepEqual(passage('k8'), { de: { ceinture: 'Blanche', couleurs: ['#ffffff'] }, vers: { ceinture: 'Jaune', couleurs: ['#f2c230'] } });
+  assert.equal(passage('k7').de.ceinture, 'Jaune');
+  assert.equal(passage('k7').vers.ceinture, 'Jaune bande verte');
+  assert.equal(passage('d1').de.ceinture, 'Rouge bande noire');
+  assert.equal(passage('d1').vers.ceinture, 'Noire');
+  assert.equal(passage('d2').de, null, 'du 2e au 9e dan on reste en noire : une seule ceinture');
+});
+
+test('texte du passage : « Blanche → jaune », et « Ceinture noire » quand on reste en noire', async () => {
+  const { textePassage } = await import('../js/donnees/niveaux.js');
+  assert.equal(textePassage('k8'), 'Blanche → jaune');
+  assert.equal(textePassage('d1'), 'Rouge bande noire → noire');
+  assert.equal(textePassage('d5'), 'Ceinture noire');
+});

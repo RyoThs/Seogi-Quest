@@ -21,3 +21,17 @@ export const NIVEAUX = [
   { id: 'd9', type: 'dan', nom: '9e dan', poomsae: 'Ilyeo', ceinture: 'Noire', couleurs: ['#1a1814'] },
 ];
 export const niveauParId = id => NIVEAUX.find(n => n.id === id);
+
+// Passage de ceinture préparé par un niveau : de la ceinture d'avant (blanche au départ)
+// vers la ceinture obtenue. Du 2e au 9e dan, on reste en noire : « de » vaut null.
+const BLANCHE = { ceinture: 'Blanche', couleurs: ['#ffffff'] };
+export function passage(id) {
+  const i = NIVEAUX.findIndex(n => n.id === id);
+  const { ceinture, couleurs } = NIVEAUX[i];
+  const avant = i === 0 ? BLANCHE : { ceinture: NIVEAUX[i - 1].ceinture, couleurs: NIVEAUX[i - 1].couleurs };
+  return { de: avant.ceinture === ceinture ? null : avant, vers: { ceinture, couleurs } };
+}
+export function textePassage(id) {
+  const { de, vers } = passage(id);
+  return de ? `${de.ceinture} → ${vers.ceinture.toLowerCase()}` : `Ceinture ${vers.ceinture.toLowerCase()}`;
+}
