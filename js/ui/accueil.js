@@ -32,7 +32,7 @@ export function ecranAccueil({ etat, aujourdhui, panne }) {
     ${reprise}
     <button class="btn" data-action="aller" data-vers="#/jeu/${niv.id}">Reprendre</button>
     <button class="btn btn-second" data-action="aller" data-vers="#/revision">Réviser${aReviser ? ` · ${pluriel(aReviser, 'carte')}` : ''}</button>
-    <div class="deux"><button class="btn btn-second" data-action="aller" data-vers="#/examen">Examen</button><button class="btn btn-second" data-action="aller" data-vers="#/vocabulaire">Vocabulaire</button></div>
+    <div class="deux trois"><button class="btn btn-second" data-action="aller" data-vers="#/examen">Examen</button><button class="btn btn-second" data-action="aller" data-vers="#/poomsae">Poomsae</button><button class="btn btn-second" data-action="aller" data-vers="#/vocabulaire">Vocabulaire</button></div>
     ${stats}
     <button class="btn-texte" style="margin:14px auto 0;display:flex" data-action="aller" data-vers="#/niveaux">Tous les niveaux</button>
     <button class="btn-texte" style="margin:0 auto;display:flex;color:var(--gris)" data-action="aller" data-vers="#/apropos">À propos</button>`;

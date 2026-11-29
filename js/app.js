@@ -17,6 +17,9 @@ import { ecranQcm } from './ui/qcm.js';
 import { ecranChoixExamen, ecranChoixVocabulaire } from './ui/entrainement.js';
 import { imagePrincipaleDuMot } from './dessin/images.js';
 import { echapper } from './ui/cloison.js';
+import { poomsaeDuNiveau } from './donnees/poomsae.js';
+import { creerOrdre, choixOrdre, choisirOrdre } from './logique/poomsae.js';
+import { ecranChoixPoomsae, ecranOrdre } from './ui/poomsae.js';
 
 const app = document.getElementById('app');
 const boite = document.getElementById('message');
@@ -25,7 +28,7 @@ let memoire;
 try { memoire = window.localStorage; } catch { memoire = { getItem: () => null, setItem: () => { throw new Error('indisponible'); } }; }
 const stockage = creerStockage(memoire);
 let etat = stockage.lire();
-let session = null, rev = null, qcm = null;
+let session = null, rev = null, qcm = null, ordre = null;
 
 const aujourdhui = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
 
@@ -70,6 +73,14 @@ function ouvrirQcm(type, id) {
     question: m => `<div class="question grande">${echapper(cat.question(m.fr))}</div>` };
 }
 
+// Poomsae dans l'ordre : les 3 choix sont tirés une fois par étape (stables si on se trompe).
+function ouvrirOrdre(id) {
+  const p = poomsaeDuNiveau(id);
+  if (!p) return false;
+  if (ordre?.id !== id) { const o = creerOrdre(p); ordre = { id, o, choix: choixOrdre(o) }; }
+  return true;
+}
+
 function ouvrirRevision() {
   const ids = idsTrouves(etat);
   rev = { file: cartesDuJour(etat.revision, ids, aujourdhui()), total: ids.length, verso: false, sues: 0, aRevoir: 0, remis: new Set() };
@@ -83,6 +94,8 @@ function afficher() {
   else if (ecran === 'examen' && !param) html = proteger("Le choix de l'examen", () => ecranChoixExamen());
   else if (ecran === 'vocabulaire' && !param) html = proteger('Le vocabulaire', () => ecranChoixVocabulaire());
   else if ((ecran === 'examen' || ecran === 'vocabulaire') && ouvrirQcm(ecran, param)) html = proteger('Le questionnaire', () => ecranQcm(ouvrirQcm(ecran, param)));
+  else if (ecran === 'poomsae' && !param) html = proteger('Le choix du poomsae', () => ecranChoixPoomsae());
+  else if (ecran === 'poomsae' && ouvrirOrdre(param)) html = proteger('Le poomsae', () => ecranOrdre(ordre.o, ordre.choix));
   else if (ecran === 'apropos') html = proteger('La page À propos', () => ecranAPropos());
   else if (ecran === 'revision') { if (!rev) ouvrirRevision(); html = proteger('La révision', () => ecranRevision(rev)); }
   else html = proteger("L'accueil", () => ecranAccueil({ etat, aujourdhui: aujourdhui(), panne }));
@@ -107,6 +120,13 @@ const actions = {
   choix: el => { qcm.q = choisir(qcm.q, qcm.q.questions[qcm.q.index].choix[Number(el.dataset.i)]); afficher(); },
   qsuivante: () => { qcm.q = suivante(qcm.q); afficher(); window.scrollTo(0, 0); },
   recommencer: () => { qcm = null; afficher(); },
+  ordre: el => {
+    const avant = ordre.o.etape;
+    ordre.o = choisirOrdre(ordre.o, ordre.choix[Number(el.dataset.i)]);
+    if (ordre.o.etape !== avant && ordre.o.etape < ordre.o.poomsae.mouvements.length) ordre.choix = choixOrdre(ordre.o);
+    afficher();
+  },
+  refaire: () => { ordre = null; afficher(); },
   voir: () => { rev.verso = true; afficher(); },
   jesavais: () => noter(true),
   arevoir: () => noter(false),

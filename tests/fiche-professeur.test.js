@@ -14,3 +14,14 @@ test('fiche du professeur : chaque niveau, sa ceinture, et chaque mot avec son �
   }
   assert.match(md, /\| Correction \|/);
 });
+
+test('fiche du professeur : l\'ordre des mouvements de chaque poomsae et le vocabulaire, à vérifier aussi', async () => {
+  const { POOMSAE } = await import('../js/donnees/poomsae.js');
+  const { VOCABULAIRE } = await import('../js/donnees/vocabulaire.js');
+  const md = ficheProfesseur(NIVEAUX, MOTS, POOMSAE, VOCABULAIRE);
+  for (const p of POOMSAE) {
+    assert.match(md, new RegExp(`## Ordre · ${p.nom}`));
+    p.mouvements.forEach((m, i) => assert.ok(md.includes(`| ${i + 1} | ${m} |`), `${p.nom} ${i + 1}`));
+  }
+  for (const c of VOCABULAIRE) for (const m of c.mots) assert.ok(md.includes(`| ${m.mot} | ${m.hangul} | ${m.fr} |`), m.mot);
+});
