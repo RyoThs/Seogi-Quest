@@ -174,6 +174,29 @@ test('iPhone SE : les mots les plus longs (JEBIPOUM MOK TCHIGUI) tiennent dans l
   await ctx.close();
 });
 
+test('sécurité : CSP stricte, un code injecté ne s\'exécute pas, aucune violation en jouant', async () => {
+  const { ctx, page, erreurs } = await ouvrir('iPhone 13', '#/jeu/k8');
+  const csp = await page.locator('meta[http-equiv="Content-Security-Policy"]').getAttribute('content');
+  assert.match(csp, /script-src 'self'/);
+  assert.match(csp, /object-src 'none'/);
+  await page.evaluate(() => {
+    window.__violations = 0;
+    document.addEventListener('securitypolicyviolation', () => window.__violations++);
+  });
+  // Attaque : du HTML piégé glissé dans la page
+  await page.evaluate(() => { window.__pirate = false; document.body.insertAdjacentHTML('beforeend', '<img src="x" onerror="window.__pirate = true">'); });
+  await page.waitForTimeout(300);
+  assert.equal(await page.evaluate(() => window.__pirate), false, 'le code injecté a été exécuté');
+  // Jeu normal : aucune autre violation (styles, images)
+  await page.evaluate(() => { window.__violations = 0; });
+  await page.getByRole('button', { name: /Indice/ }).click();
+  await page.goto(serveur.url + '#/niveaux');
+  await page.locator('.niveau').first().waitFor();
+  assert.equal(await page.evaluate(() => window.__violations ?? 0), 0);
+  assert.deepEqual(erreurs, []);
+  await ctx.close();
+});
+
 test('hors ligne : après une 1re visite, l\'appli s\'ouvre sans internet', async () => {
   const { ctx, page } = await ouvrir();
   await page.evaluate(() => navigator.serviceWorker.ready);
