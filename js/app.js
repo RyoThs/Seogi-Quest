@@ -20,6 +20,7 @@ import { echapper } from './ui/cloison.js';
 import { poomsaeDuNiveau } from './donnees/poomsae.js';
 import { creerOrdre, choixOrdre, choisirOrdre } from './logique/poomsae.js';
 import { ecranChoixPoomsae, ecranOrdre } from './ui/poomsae.js';
+import { choisirVoix } from './logique/voix.js';
 
 const app = document.getElementById('app');
 const boite = document.getElementById('message');
@@ -127,6 +128,14 @@ const actions = {
     afficher();
   },
   refaire: () => { ordre = null; afficher(); },
+  ecouter: el => {
+    const synthe = window.speechSynthesis;
+    const voix = choisirVoix(synthe?.getVoices?.());
+    if (!voix) return prevenir('Ton téléphone n\'a pas de voix coréenne. Sur iPhone : Réglages › Accessibilité › Contenu énoncé › Voix › Coréen.');
+    const phrase = new SpeechSynthesisUtterance(el.dataset.texte);
+    phrase.lang = 'ko-KR'; phrase.voice = voix; phrase.rate = 0.8;
+    synthe.cancel(); synthe.speak(phrase);
+  },
   voir: () => { rev.verso = true; afficher(); },
   jesavais: () => noter(true),
   arevoir: () => noter(false),

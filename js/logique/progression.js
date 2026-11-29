@@ -50,3 +50,13 @@ export function reparerEtat(brut) {
   if (brut.serie && Number.isInteger(brut.serie.jours)) e.serie = { jours: brut.serie.jours, dernier: typeof brut.serie.dernier === 'string' ? brut.serie.dernier : null };
   return e;
 }
+
+// Objectif affiché sur l'accueil : combien de mots avant la prochaine ceinture (ou le prochain dan).
+import { passage } from '../donnees/niveaux.js';
+export function texteObjectif({ trouves, total }, niveau) {
+  const ceinture = passage(niveau.id).vers.ceinture.toLowerCase();
+  const reste = total - trouves;
+  if (reste <= 0) return niveau.type === 'keup' ? `Ceinture ${ceinture} gagnée` : `${niveau.nom} terminé`;
+  const but = niveau.type === 'keup' ? `la ceinture ${ceinture}` : `le ${niveau.nom}`;
+  return `Encore ${reste} mot${reste > 1 ? 's' : ''} pour ${but}`;
+}
