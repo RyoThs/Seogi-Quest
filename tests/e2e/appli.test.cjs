@@ -201,6 +201,41 @@ test('sécurité : CSP stricte, un code injecté ne s\'exécute pas, aucune viol
   await ctx.close();
 });
 
+test('examen : choisir un niveau, répondre aux questions, voir sa note', async () => {
+  const { ctx, page, erreurs } = await ouvrir('iPhone 13');
+  await page.getByRole('button', { name: 'Examen' }).click();
+  await page.getByRole('button', { name: '8e keup' }).click();
+  for (let i = 0; i < 7; i++) {
+    await page.locator('.qcm .illus').waitFor();
+    assert.equal(await page.locator('.choix').count(), 4);
+    await page.locator('.choix').first().click();
+    assert.equal(await page.locator('.choix.juste').count(), 1, 'la bonne réponse est montrée');
+    await page.getByRole('button', { name: /Question suivante|Voir ma note/ }).click();
+  }
+  assert.match(await page.locator('.note').innerText(), /\d+ \/ 7/);
+  await page.getByRole('button', { name: 'Recommencer' }).waitFor();
+  assert.deepEqual(erreurs, []);
+  await ctx.close();
+});
+
+test('vocabulaire : compter en coréen, 10 bonnes réponses = réussi', async () => {
+  const { ctx, page, erreurs } = await ouvrir('iPhone SE');
+  const CHIFFRES = { 1: 'HANA', 2: 'DOUL', 3: 'SET', 4: 'NET', 5: 'TASSOT', 6: 'YOSSOT', 7: 'ILGOP', 8: 'YODOL', 9: 'AHOP', 10: 'YOL' };
+  await page.getByRole('button', { name: 'Vocabulaire' }).click();
+  await page.getByRole('button', { name: /Compter/ }).click();
+  for (let i = 0; i < 10; i++) {
+    const n = (await page.locator('.qcm .question').innerText()).match(/«\s(\d+)\s»/)[1];
+    await page.locator('.choix', { hasText: new RegExp(`^${CHIFFRES[n]}$`) }).click();
+    assert.equal(await page.locator('.choix.faux').count(), 0);
+    const bas = await page.getByRole('button', { name: /Question suivante|Voir ma note/ }).boundingBox();
+    assert.ok(bas.y + bas.height <= page.viewportSize().height, 'bouton visible sur iPhone SE');
+    await page.getByRole('button', { name: /Question suivante|Voir ma note/ }).click();
+  }
+  assert.match(await page.locator('.note').innerText(), /10 \/ 10[\s\S]*Réussi/);
+  assert.deepEqual(erreurs, []);
+  await ctx.close();
+});
+
 test('hors ligne : après une 1re visite, l\'appli s\'ouvre sans internet', async () => {
   const { ctx, page } = await ouvrir();
   await page.evaluate(() => navigator.serviceWorker.ready);
