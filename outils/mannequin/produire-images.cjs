@@ -3,8 +3,8 @@ const { chromium } = require('playwright');
 const fs = require('fs');
 const C = JSON.parse(fs.readFileSync('poses-calculees.json', 'utf8'));
 const D = JSON.parse(fs.readFileSync('mots-poses.json', 'utf8'));
-const COUPS = ['apchagi', 'yeopchagi', 'dollyeo', 'twioapchagi', 'mureupchigi'];
-const POSITIONS = ['naranhi', 'moa', 'apseogi', 'apkubi', 'dwitkubi', 'beom', 'juchum', 'dwikkoa'];
+const COUPS = ['apchagi', 'yeopchagi', 'dollyeo', 'twioapchagi', 'mureupchigi', 'naeryeo', 'mireo', 'bandal', 'dwitchagi', 'huryeo', 'dwihuryeo', 'twioyeop'];
+const POSITIONS = ['naranhi', 'moa', 'apseogi', 'apkubi', 'dwitkubi', 'beom', 'juchum', 'dwikkoa', 'hakdari'];
 const JAMBES = /^(Thigh|Shin|Foot)_/, BRAS = /^(UpperArm|ForeArm)_/;
 function depart(id, pose) {
   const p = { ...pose };
@@ -18,7 +18,7 @@ function depart(id, pose) {
 function cible(id) {
   if (COUPS.includes(id)) return { cible: id === 'mureupchigi' ? 'Shin_R' : 'Foot_R', dist: 1.0, el: 10 };
   if (POSITIONS.includes(id)) return { cible: 'Shin_L', dist: 1.25, el: 25 };
-  if (id === 'oesanteul') return { cible: 'Hand_R', dist: 0.9, el: 0 };
+  if (id === 'oesanteul' || id === 'taesan') return { cible: 'Hand_R', dist: 0.9, el: 0 };
   return { cible: 'Hand_L', dist: 0.9, el: 5 };
 }
 (async () => {

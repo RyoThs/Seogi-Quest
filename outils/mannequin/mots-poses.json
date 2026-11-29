@@ -69,7 +69,19 @@
     -54
    ]
   },
-  "dwitkubi": {}
+  "dwitkubi": {},
+  "hakdari": {
+   "Thigh_L": [
+    0,
+    0,
+    10
+   ],
+   "Shin_L": [
+    0,
+    0,
+    -18
+   ]
+  }
  },
  "_bras": {
   "hancheG": {
@@ -1510,6 +1522,653 @@
    ],
    "mains": "ouvertesG",
    "vue": 60
+  },
+  "hakdari": {
+   "jambes": "hakdari",
+   "bras": [],
+   "ik": [
+    {
+     "libres": [
+      "Thigh_R",
+      "Shin_R"
+     ],
+     "cibles": {
+      "Shin_R": [
+       -0.41,
+       0.651,
+       0.075
+      ],
+      "Foot_R": [
+       0.03,
+       0.52,
+       0.08
+      ]
+     }
+    }
+   ],
+   "extra": {
+    "UpperArm_L": [
+     -34,
+     -6,
+     110
+    ],
+    "ForeArm_L": [
+     37,
+     38,
+     16
+    ],
+    "UpperArm_R": [
+     0,
+     50,
+     -5
+    ],
+    "ForeArm_R": [
+     0,
+     -10,
+     0
+    ]
+   },
+   "muscles": [
+    [
+     "Quadriceps",
+     "Gluteus Maximus",
+     "Gluteus Medius",
+     "Calves"
+    ],
+    "L"
+   ],
+   "mains": "poings",
+   "vue": 20
+  },
+  "keumgangmakki": {
+   "jambes": "apkubi",
+   "bras": [],
+   "ik": [],
+   "extra": {
+    "UpperArm_L": [
+     -34,
+     -6,
+     110
+    ],
+    "ForeArm_L": [
+     37,
+     38,
+     16
+    ],
+    "UpperArm_R": [
+     0,
+     50,
+     -5
+    ],
+    "ForeArm_R": [
+     0,
+     -10,
+     0
+    ]
+   },
+   "muscles": [
+    [
+     "Deltoids",
+     "Triceps",
+     "Forearm Extensors",
+     "Biceps"
+    ],
+    "LR"
+   ],
+   "mains": "poings",
+   "vue": 30
+  },
+  "santeul": {
+   "jambes": "juchum",
+   "bras": [],
+   "ik": [
+    {
+     "libres": [
+      "UpperArm_L",
+      "ForeArm_L"
+     ],
+     "cibles": {
+      "ForeArm_L": [
+       0.462,
+       1.413,
+       0.058
+      ],
+      "Hand_L": [
+       0.462,
+       1.682,
+       0.085
+      ]
+     }
+    },
+    {
+     "libres": [
+      "UpperArm_R",
+      "ForeArm_R"
+     ],
+     "cibles": {
+      "ForeArm_R": [
+       -0.462,
+       1.413,
+       0.058
+      ],
+      "Hand_R": [
+       -0.462,
+       1.682,
+       0.085
+      ]
+     }
+    }
+   ],
+   "muscles": [
+    [
+     "Deltoids",
+     "Biceps",
+     "Trapezius",
+     "Forearm Flexors"
+    ],
+    "LR"
+   ],
+   "mains": "poings",
+   "vue": 0
+  },
+  "hecho": {
+   "jambes": "debout",
+   "bras": [],
+   "ik": [
+    {
+     "libres": [
+      "UpperArm_L",
+      "ForeArm_L"
+     ],
+     "cibles": {
+      "ForeArm_L": [
+       0.301,
+       1.192,
+       0.137
+      ],
+      "Hand_L": [
+       0.342,
+       1.45,
+       0.205
+      ]
+     }
+    },
+    {
+     "libres": [
+      "UpperArm_R",
+      "ForeArm_R"
+     ],
+     "cibles": {
+      "ForeArm_R": [
+       -0.301,
+       1.192,
+       0.137
+      ],
+      "Hand_R": [
+       -0.342,
+       1.45,
+       0.205
+      ]
+     }
+    }
+   ],
+   "muscles": [
+    [
+     "Deltoids",
+     "Infraspinatus",
+     "Triceps",
+     "Forearm Extensors"
+    ],
+    "LR"
+   ],
+   "mains": "poings",
+   "vue": 0
+  },
+  "jebipum": {
+   "jambes": "apkubi",
+   "bras": [],
+   "ik": [
+    {
+     "libres": [
+      "UpperArm_L",
+      "ForeArm_L"
+     ],
+     "cibles": {
+      "ForeArm_L": [
+       0.34,
+       1.4,
+       0.26
+      ],
+      "Hand_L": [
+       0.1,
+       1.48,
+       0.52
+      ]
+     }
+    }
+   ],
+   "extra": {
+    "UpperArm_R": [
+     34,
+     6,
+     110
+    ],
+    "ForeArm_R": [
+     -37,
+     -38,
+     16
+    ]
+   },
+   "muscles": [
+    [
+     "Deltoids",
+     "Triceps",
+     "Pectoralis Major",
+     "Forearm Extensors"
+    ],
+    "LR"
+   ],
+   "mains": "ouvertesG",
+   "vue": 45
+  },
+  "gyeopson": {
+   "jambes": "debout",
+   "bras": [],
+   "ik": [
+    {
+     "libres": [
+      "UpperArm_L",
+      "ForeArm_L"
+     ],
+     "cibles": {
+      "ForeArm_L": [
+       0.236,
+       1.152,
+       0.072
+      ],
+      "Hand_L": [
+       0.032,
+       1.057,
+       0.221
+      ]
+     }
+    },
+    {
+     "libres": [
+      "UpperArm_R",
+      "ForeArm_R"
+     ],
+     "cibles": {
+      "ForeArm_R": [
+       -0.236,
+       1.152,
+       0.072
+      ],
+      "Hand_R": [
+       -0.032,
+       1.057,
+       0.221
+      ]
+     }
+    }
+   ],
+   "muscles": [],
+   "mains": "ouvertes",
+   "vue": 30
+  },
+  "naeryeo": {
+   "jambes": "garde_coup",
+   "bras": [
+    "gardeG",
+    "gardeD"
+   ],
+   "ik": [],
+   "extra": {
+    "Thigh_R": [
+     0,
+     0,
+     135
+    ],
+    "Shin_R": [
+     0,
+     0,
+     0
+    ],
+    "Spine_Lower": [
+     0,
+     0,
+     -12
+    ]
+   },
+   "muscles": [
+    [
+     "Hamstrings",
+     "Gluteus Maximus",
+     "Hip Flexors"
+    ],
+    "R"
+   ],
+   "mains": "poings",
+   "vue": 80
+  },
+  "mireo": {
+   "jambes": "garde_coup",
+   "bras": [
+    "gardeG",
+    "gardeD"
+   ],
+   "ik": [],
+   "extra": {
+    "Thigh_R": [
+     0,
+     0,
+     80
+    ],
+    "Shin_R": [
+     0,
+     0,
+     -30
+    ],
+    "Spine_Lower": [
+     0,
+     0,
+     -14
+    ]
+   },
+   "muscles": [
+    [
+     "Quadriceps",
+     "Gluteus Maximus",
+     "Hip Flexors"
+    ],
+    "R"
+   ],
+   "mains": "poings",
+   "vue": 80
+  },
+  "bandal": {
+   "jambes": "garde_coup",
+   "bras": [
+    "gardeG",
+    "gardeD"
+   ],
+   "ik": [],
+   "extra": {
+    "Thigh_R": [
+     0,
+     -30,
+     95
+    ],
+    "Shin_R": [
+     0,
+     0,
+     -8
+    ],
+    "Spine_Lower": [
+     0,
+     -8,
+     -5
+    ]
+   },
+   "muscles": [
+    [
+     "Quadriceps",
+     "Hip Flexors",
+     "Adductors"
+    ],
+    "R"
+   ],
+   "mains": "poings",
+   "vue": 40
+  },
+  "dwitchagi": {
+   "jambes": "garde_coup",
+   "bras": [
+    "gardeG",
+    "gardeD"
+   ],
+   "ik": [],
+   "extra": {
+    "Thigh_R": [
+     0,
+     0,
+     -80
+    ],
+    "Shin_R": [
+     0,
+     0,
+     -5
+    ],
+    "Spine_Lower": [
+     0,
+     0,
+     38
+    ]
+   },
+   "muscles": [
+    [
+     "Gluteus Maximus",
+     "Hamstrings",
+     "Erector Spinae"
+    ],
+    "R"
+   ],
+   "mains": "poings",
+   "vue": 90
+  },
+  "nalgae": {
+   "jambes": "debout",
+   "bras": [],
+   "ik": [
+    {
+     "libres": [
+      "UpperArm_L",
+      "ForeArm_L"
+     ],
+     "cibles": {
+      "ForeArm_L": [
+       0.456,
+       1.338,
+       0.045
+      ],
+      "Hand_L": [
+       0.722,
+       1.311,
+       0.085
+      ]
+     }
+    },
+    {
+     "libres": [
+      "UpperArm_R",
+      "ForeArm_R"
+     ],
+     "cibles": {
+      "ForeArm_R": [
+       -0.456,
+       1.338,
+       0.045
+      ],
+      "Hand_R": [
+       -0.722,
+       1.311,
+       0.085
+      ]
+     }
+    }
+   ],
+   "muscles": [
+    [
+     "Deltoids",
+     "Trapezius",
+     "Infraspinatus"
+    ],
+    "LR"
+   ],
+   "mains": "ouvertes",
+   "vue": 0
+  },
+  "taesan": {
+   "jambes": "apkubi",
+   "bras": [],
+   "ik": [
+    {
+     "libres": [
+      "UpperArm_R",
+      "ForeArm_R"
+     ],
+     "cibles": {
+      "ForeArm_R": [
+       -0.173,
+       1.339,
+       0.265
+      ],
+      "Hand_R": [
+       -0.16,
+       1.352,
+       0.534
+      ]
+     }
+    }
+   ],
+   "extra": {
+    "UpperArm_L": [
+     -34,
+     -6,
+     110
+    ],
+    "ForeArm_L": [
+     37,
+     38,
+     16
+    ]
+   },
+   "muscles": [
+    [
+     "Triceps",
+     "Pectoralis Major",
+     "Deltoids"
+    ],
+    "LR"
+   ],
+   "mains": "ouvertesD",
+   "vue": 50
+  },
+  "huryeo": {
+   "jambes": "garde_coup",
+   "bras": [
+    "gardeG",
+    "gardeD"
+   ],
+   "ik": [],
+   "extra": {
+    "Thigh_R": [
+     0,
+     -75,
+     45
+    ],
+    "Shin_R": [
+     0,
+     0,
+     -40
+    ],
+    "Spine_Lower": [
+     0,
+     -18,
+     0
+    ]
+   },
+   "muscles": [
+    [
+     "Hamstrings",
+     "Gluteus Medius",
+     "Gluteus Maximus"
+    ],
+    "R"
+   ],
+   "mains": "poings",
+   "vue": 20
+  },
+  "dwihuryeo": {
+   "jambes": "garde_coup",
+   "bras": [
+    "gardeG",
+    "gardeD"
+   ],
+   "ik": [],
+   "extra": {
+    "Thigh_R": [
+     0,
+     -85,
+     -15
+    ],
+    "Shin_R": [
+     0,
+     0,
+     -10
+    ],
+    "Spine_Lower": [
+     0,
+     -25,
+     15
+    ]
+   },
+   "muscles": [
+    [
+     "Hamstrings",
+     "Gluteus Maximus",
+     "Gluteus Medius"
+    ],
+    "R"
+   ],
+   "mains": "poings",
+   "vue": 160
+  },
+  "twioyeop": {
+   "jambes": "garde_coup",
+   "bras": [
+    "gardeG",
+    "gardeD"
+   ],
+   "ik": [],
+   "extra": {
+    "Thigh_R": [
+     0,
+     -88,
+     0
+    ],
+    "Shin_R": [
+     0,
+     0,
+     0
+    ],
+    "Spine_Lower": [
+     0,
+     -22,
+     0
+    ],
+    "Thigh_L": [
+     0,
+     0,
+     75
+    ],
+    "Shin_L": [
+     0,
+     0,
+     -110
+    ]
+   },
+   "muscles": [
+    [
+     "Gluteus Medius",
+     "Gluteus Maximus",
+     "Quadriceps"
+    ],
+    "R"
+   ],
+   "mains": "poings",
+   "vue": 0,
+   "lever": 0.35
   }
  }
 }
