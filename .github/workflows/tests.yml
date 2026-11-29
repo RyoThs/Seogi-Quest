@@ -3,6 +3,9 @@ on:
   push:
     branches: [main]
   pull_request:
+# Droits minimaux du jeton GitHub : lire le code, rien d'autre (fiche 43 du coffre)
+permissions:
+  contents: read
 jobs:
   logique:
     runs-on: ubuntu-latest
