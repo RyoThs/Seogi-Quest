@@ -49,3 +49,14 @@ test('reparerEtat remet un état propre si les données sont abîmées', () => {
   const ok = marquerTrouve(etatVide(), 'n1', 'a');
   assert.deepEqual(reparerEtat(JSON.parse(JSON.stringify(ok))), ok);
 });
+
+test('reparerEtat ignore les clés piégées (__proto__, constructor, prototype) d\'une sauvegarde (contrôle de sécurité du 2026-11-29)', () => {
+  const piege = JSON.parse('{"niveaux":{"__proto__":["a"],"constructor":["b"],"k8":["ap kubi"]},"revision":{"__proto__":{"boite":3,"prochaine":"2026-12-01"},"prototype":{"boite":1,"prochaine":"2026-12-01"}}}');
+  const e = reparerEtat(piege);
+  assert.equal(Object.getPrototypeOf(e.niveaux), Object.prototype, 'le modèle des niveaux a été remplacé');
+  assert.equal(Object.getPrototypeOf(e.revision), Object.prototype, 'le modèle de la révision a été remplacé');
+  assert.deepEqual(Object.keys(e.niveaux), ['k8'], 'clés piégées gardées dans les niveaux');
+  assert.deepEqual(Object.keys(e.revision), [], 'clés piégées gardées dans la révision');
+  assert.equal(e.revision.boite, undefined);
+  assert.deepEqual(e.niveaux.k8, ['ap kubi'], 'la vraie progression doit être gardée');
+});

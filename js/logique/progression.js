@@ -38,15 +38,18 @@ export function majSerie(serie, aujourdhui) {
 }
 
 // Données lues dans le téléphone : on ne leur fait pas confiance.
+/* clés qu'une sauvegarde piégée pourrait utiliser pour abîmer les objets de l'appli (contrôle de sécurité du 2026-11-29) */
+const RESERVEES = new Set(['__proto__', 'constructor', 'prototype']);
+
 export function reparerEtat(brut) {
   const e = etatVide();
   if (!brut || typeof brut !== 'object') return e;
   if (brut.niveaux && typeof brut.niveaux === 'object' && !Array.isArray(brut.niveaux))
     for (const [k, v] of Object.entries(brut.niveaux))
-      if (Array.isArray(v)) e.niveaux[k] = v.filter(x => typeof x === 'string');
+      if (!RESERVEES.has(k) && Array.isArray(v)) e.niveaux[k] = v.filter(x => typeof x === 'string');
   if (brut.revision && typeof brut.revision === 'object' && !Array.isArray(brut.revision))
     for (const [k, v] of Object.entries(brut.revision))
-      if (v && Number.isInteger(v.boite) && typeof v.prochaine === 'string') e.revision[k] = { boite: v.boite, prochaine: v.prochaine };
+      if (!RESERVEES.has(k) && v && Number.isInteger(v.boite) && typeof v.prochaine === 'string') e.revision[k] = { boite: v.boite, prochaine: v.prochaine };
   if (brut.serie && Number.isInteger(brut.serie.jours)) e.serie = { jours: brut.serie.jours, dernier: typeof brut.serie.dernier === 'string' ? brut.serie.dernier : null };
   return e;
 }
