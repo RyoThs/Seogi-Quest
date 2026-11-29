@@ -28,3 +28,13 @@ Commandes : `npm test` puis `npm run test:e2e` (iPhone 13, iPhone SE, Pixel 7, h
 ## Style
 Ambiance « Dojang » (papier `#f5f2ec`, encre `#1a1814`, sceau rouge `#b3262e`) + cartes et boutons arrondis, police Inter.
 Pas d'émoji, pas de pièces ni d'étoiles, thème clair. Ne jamais copier d'images d'un livre ou d'un site.
+
+## Contrôle de cybersécurité avant chaque fusion (demandé par Yoann le 2026-11-29)
+Aucune demande de fusion n'est envoyée ni fusionnée sans ce contrôle (skill `controle-securite` et fiches 35 à 40 du coffre MonCerveau) :
+1. **Secrets** : aucun mot de passe, clé privée ou jeton dans le diff.
+2. **Dépendances** : `npm audit --json` lu en entier → 0 critique, 0 importante (l'outil `outils/mannequin` : three.js en version figée, hors du dépôt).
+3. **Endroits dangereux** (`innerHTML`, `eval`, `new Function`, `document.write`) : tout texte inséré passe par `echapper()` (`js/ui/cloison.js`).
+4. **Données extérieures** (adresse `#/…`, sauvegarde du téléphone, fichiers JSON) : validées par `reparerEtat()` et les recherches dans les données ; clés `__proto__` / `constructor` / `prototype` refusées ; **un test d'attaque** pour toute nouvelle entrée.
+5. **CSP** toujours présente et stricte (`script-src 'self'`) ; un nouveau service internet doit y être ajouté.
+6. **Tests** au vert : `npm test` + `npm run test:e2e`.
+Écrire le résultat en une ligne dans la demande de fusion (« Contrôle sécurité : OK … »). Problème critique ou important = pas de fusion avant correction.
