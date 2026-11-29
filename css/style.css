@@ -124,3 +124,13 @@ h1 { font-size: 30px; font-weight: 800; letter-spacing: -.6px; margin: 4px 0 0; 
 .note b { font-size: 40px; }
 .note span { font-weight: 700; color: var(--rouge); }
 .note small { color: var(--gris); }
+/* Poomsae dans l'ordre */
+.trois { gap: 8px; }
+.trois .btn { font-size: 14px; padding: 13px 4px; }
+.intro.petit { font-size: 13px; margin-top: 12px; }
+.faits { list-style: decimal; margin: 10px 0 0; padding: 12px 14px 12px 34px; background: var(--carte); border-radius: 14px; box-shadow: var(--ombre-petite); color: var(--gris); font-size: 14px; line-height: 1.7; min-height: 48px; }
+.faits .vide-liste { list-style: none; margin-left: -20px; }
+.question-ordre { text-align: center; font-weight: 700; font-size: 18px; margin: 18px 0 10px; }
+.liste-ordre { display: flex; flex-direction: column; gap: 8px; }
+.choix-ordre { border: 0; text-align: left; padding: 14px; border-radius: 12px; background: var(--carte); box-shadow: var(--ombre-petite); font-weight: 600; font-size: 15px; color: var(--encre); }
+.choix-ordre.faux { box-shadow: inset 0 0 0 2px var(--rouge); color: var(--rouge); opacity: .7; }

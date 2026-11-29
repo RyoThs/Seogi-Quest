@@ -236,6 +236,21 @@ test('vocabulaire : compter en coréen, 10 bonnes réponses = réussi', async ()
   await ctx.close();
 });
 
+test('poomsae dans l\'ordre : Taegueug Il Jang en entier, une erreur comptée', async () => {
+  const { POOMSAE } = await import('../../js/donnees/poomsae.js');
+  const { ctx, page, erreurs } = await ouvrir('iPhone SE');
+  await page.getByRole('button', { name: 'Poomsae' }).click();
+  await page.getByRole('button', { name: /Taegueug Il Jang/ }).click();
+  const suite = POOMSAE[0].mouvements;
+  // une erreur exprès au 1er mouvement
+  for (const b of await page.locator('.choix-ordre').all()) if ((await b.innerText()) !== suite[0]) { await b.click(); break; }
+  assert.equal(await page.locator('.choix-ordre.faux').count(), 1);
+  for (const m of suite) await page.getByRole('button', { name: m, exact: true }).click();
+  assert.match(await page.locator('.note').innerText(), /18 mouvements[\s\S]*1 erreur/);
+  assert.deepEqual(erreurs, []);
+  await ctx.close();
+});
+
 test('hors ligne : après une 1re visite, l\'appli s\'ouvre sans internet', async () => {
   const { ctx, page } = await ouvrir();
   await page.evaluate(() => navigator.serviceWorker.ready);
