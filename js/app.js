@@ -11,6 +11,12 @@ import { ecranNiveaux } from './ui/niveaux.js';
 import { ecranJeu } from './ui/jeu.js';
 import { ecranRevision } from './ui/revision.js';
 import { ecranAPropos } from './ui/apropos.js';
+import { creerQcm, choisir, suivante, examenDuNiveau, reserveExamen } from './logique/qcm.js';
+import { categorieParId } from './donnees/vocabulaire.js';
+import { ecranQcm } from './ui/qcm.js';
+import { ecranChoixExamen, ecranChoixVocabulaire } from './ui/entrainement.js';
+import { imagePrincipaleDuMot } from './dessin/images.js';
+import { echapper } from './ui/cloison.js';
 
 const app = document.getElementById('app');
 const boite = document.getElementById('message');
@@ -19,7 +25,7 @@ let memoire;
 try { memoire = window.localStorage; } catch { memoire = { getItem: () => null, setItem: () => { throw new Error('indisponible'); } }; }
 const stockage = creerStockage(memoire);
 let etat = stockage.lire();
-let session = null, rev = null;
+let session = null, rev = null, qcm = null;
 
 const aujourdhui = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
 
@@ -47,6 +53,23 @@ function ouvrirNiveau(id) {
   return true;
 }
 
+// Questionnaires : examen d'un niveau ou thème de vocabulaire. Renvoie la description de l'écran.
+function ouvrirQcm(type, id) {
+  const cle = `${type}/${id}`;
+  if (type === 'examen') {
+    const niv = NIVEAUX.find(n => n.id === id);
+    if (!niv) return null;
+    if (qcm?.cle !== cle) qcm = { cle, q: creerQcm(examenDuNiveau(NIVEAUX, MOTS, id).map(m => ({ ...m, reponse: m.mot })), { reserve: reserveExamen(NIVEAUX, MOTS, id) }) };
+    return { q: qcm.q, titre: `Examen · ${niv.nom}`, retour: '#/examen',
+      question: m => `<div class="illus">${imagePrincipaleDuMot(m)}</div><div class="question">Comment s'appelle cette ${m.genre} ?</div>` };
+  }
+  const cat = categorieParId(id);
+  if (!cat) return null;
+  if (qcm?.cle !== cle) qcm = { cle, q: creerQcm(cat.mots.map(m => ({ ...m, reponse: m.mot }))) };
+  return { q: qcm.q, titre: cat.titre, retour: '#/vocabulaire',
+    question: m => `<div class="question grande">${echapper(cat.question(m.fr))}</div>` };
+}
+
 function ouvrirRevision() {
   const ids = idsTrouves(etat);
   rev = { file: cartesDuJour(etat.revision, ids, aujourdhui()), total: ids.length, verso: false, sues: 0, aRevoir: 0, remis: new Set() };
@@ -57,6 +80,9 @@ function afficher() {
   let html;
   if (ecran === 'niveaux') html = proteger('La liste des niveaux', () => ecranNiveaux({ etat, onglet: param }));
   else if (ecran === 'jeu' && ouvrirNiveau(param)) html = proteger('La partie', () => ecranJeu(session));
+  else if (ecran === 'examen' && !param) html = proteger("Le choix de l'examen", () => ecranChoixExamen());
+  else if (ecran === 'vocabulaire' && !param) html = proteger('Le vocabulaire', () => ecranChoixVocabulaire());
+  else if ((ecran === 'examen' || ecran === 'vocabulaire') && ouvrirQcm(ecran, param)) html = proteger('Le questionnaire', () => ecranQcm(ouvrirQcm(ecran, param)));
   else if (ecran === 'apropos') html = proteger('La page À propos', () => ecranAPropos());
   else if (ecran === 'revision') { if (!rev) ouvrirRevision(); html = proteger('La révision', () => ecranRevision(rev)); }
   else html = proteger("L'accueil", () => ecranAccueil({ etat, aujourdhui: aujourdhui(), panne }));
@@ -78,6 +104,9 @@ const actions = {
     if (session.index >= session.liste.length - 1) { const n = session.niveauId; session = null; location.hash = `#/niveaux${n.startsWith('d') ? '/dan' : ''}`; return; }
     session.index++; nouvellePartie(); afficher();
   },
+  choix: el => { qcm.q = choisir(qcm.q, qcm.q.questions[qcm.q.index].choix[Number(el.dataset.i)]); afficher(); },
+  qsuivante: () => { qcm.q = suivante(qcm.q); afficher(); window.scrollTo(0, 0); },
+  recommencer: () => { qcm = null; afficher(); },
   voir: () => { rev.verso = true; afficher(); },
   jesavais: () => noter(true),
   arevoir: () => noter(false),
