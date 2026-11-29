@@ -39,11 +39,14 @@ test('au moins 40 mots au total', () => {
   assert.ok(MOTS.length >= 40, String(MOTS.length));
 });
 
-test('niveaux jouables : le 8e keup (blanche → jaune) puis directement les 9 dans', async () => {
-  const { NIVEAUX_JOUABLES } = await import('../js/donnees/niveaux.js');
-  assert.deepEqual(NIVEAUX_JOUABLES.map(n => n.id), ['k8', 'd1', 'd2', 'd3', 'd4', 'd5', 'd6', 'd7', 'd8', 'd9']);
-  assert.equal(NIVEAUX_JOUABLES[0].ceinture, 'Blanche → jaune');
-  assert.deepEqual(NIVEAUX_JOUABLES[0].couleurs, ['#ffffff', '#f2c230']);
+test('chaque keup a sa couleur de ceinture (bande pour les ceintures rayées), les dans en noir', () => {
+  const c = id => NIVEAUX.find(n => n.id === id);
+  assert.deepEqual(NIVEAUX.map(n => n.ceinture), ['Jaune', 'Jaune bande verte', 'Verte', 'Verte bande bleue', 'Bleue',
+    'Bleue bande rouge', 'Rouge', 'Rouge bande noire', 'Noire', 'Noire', 'Noire', 'Noire', 'Noire', 'Noire', 'Noire', 'Noire', 'Noire']);
+  assert.deepEqual(c('k8').couleurs, ['#f2c230']);
+  assert.deepEqual(c('k7').couleurs, ['#f2c230', '#2e8b4a']);
+  assert.deepEqual(c('d1').couleurs, ['#1a1814']);
+  assert.ok(NIVEAUX.every(n => !n.masque), 'plus aucun niveau caché');
 });
 
 // Orthographe des clubs français (FFTDA) demandée par Yoann le 2026-11-29.

@@ -1,19 +1,19 @@
-import { NIVEAUX, NIVEAUX_JOUABLES } from '../donnees/niveaux.js';
+import { NIVEAUX } from '../donnees/niveaux.js';
 import { MOTS } from '../donnees/mots.js';
 import { avancement } from '../logique/progression.js';
 import { ICONES } from './icones.js';
 import { echapper } from './cloison.js';
 
-// Ceinture dessinée : ses vraies couleurs (ex. blanche → jaune), noir pour les dans.
-const teinte = n => n.couleurs ? `linear-gradient(90deg, ${n.couleurs[0]} 50%, ${n.couleurs[1]} 50%)` : '#1a1814';
+// Ceinture dessinée avec ses vraies couleurs ; une ceinture à bande a une bande au milieu.
+const teinte = ({ couleurs: [fond, bande] }) => bande ? `linear-gradient(90deg, ${fond} 38%, ${bande} 38% 62%, ${fond} 62%)` : fond;
 
 export function ecranNiveaux({ etat, onglet }) {
   const type = onglet === 'dan' ? 'dan' : 'keup';
-  const liste = NIVEAUX_JOUABLES.filter(n => n.type === type).map(n => {
+  const liste = NIVEAUX.filter(n => n.type === type).map(n => {
     const a = avancement(etat, NIVEAUX, MOTS, n.id), fini = a.trouves >= a.total;
     return `<button class="niveau${fini ? ' fini' : ''}" data-action="aller" data-vers="#/jeu/${n.id}">
       <span class="ceinture" style="background:${teinte(n)}"></span>
-      <span class="nom">${echapper(n.nom)}<small>${n.ceinture ? `${echapper(n.ceinture)} · ` : ''}${echapper(n.poomsae)}</small></span>
+      <span class="nom">${echapper(n.nom)}<small>Ceinture ${echapper(n.ceinture.toLowerCase())} · ${echapper(n.poomsae)}</small></span>
       <span class="compte">${fini ? 'Terminé' : `${a.trouves} / ${a.total}`}<span class="barre"><i style="width:${Math.round((100 * a.trouves) / a.total)}%"></i></span></span></button>`;
   }).join('');
   return `<div class="haut"><button class="btn-texte retour" data-action="aller" data-vers="#/">${ICONES.retour}Accueil</button><span>Niveaux</span><span></span></div>
