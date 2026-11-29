@@ -15,10 +15,10 @@ export function ecranJeu(session) {
       <button class="btn" data-action="suivant">${dernier ? 'Niveau terminé · Voir les niveaux' : 'Mot suivant'}</button>`;
   }
   const p = session.partie;
-  const images = proteger('Les images', () => `<div class="images">${vuesDuMot(mot).map(s => `<div class="illus">${s}</div>`).join('')}</div>`, { pluriel: true });
-  let k = 0;
   const mots = lettresDuMot(mot.mot);
   const long = mots.flat().length > 10;
+  const images = proteger('Les images', () => `<div class="images${p.grille.length > 12 ? ' serrees' : ''}${mots.length > 2 && long ? ' tres-serrees' : ''}">${vuesDuMot(mot).map(s => `<div class="illus">${s}</div>`).join('')}</div>`, { pluriel: true });
+  let k = 0;
   const cases = mots.map(m => '<span class="mot">' + m.map(() => {
     const r = p.reponse[k++];
     return `<span class="case${r ? ' pleine' : ''}${r?.indice ? ' indice' : ''}">${r ? r.lettre : ''}</span>`;

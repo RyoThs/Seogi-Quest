@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { NIVEAUX } from '../js/donnees/niveaux.js';
+import { NIVEAUX, niveauParId } from '../js/donnees/niveaux.js';
 import { MOTS } from '../js/donnees/mots.js';
 
 test('17 niveaux : 8 ceintures (keup) puis 9 dans', () => {
@@ -37,4 +37,38 @@ test('chaque niveau apporte au moins un nouveau mot', () => {
 
 test('au moins 40 mots au total', () => {
   assert.ok(MOTS.length >= 40, String(MOTS.length));
+});
+
+test('niveaux jouables : le 8e keup (blanche → jaune) puis directement les 9 dans', async () => {
+  const { NIVEAUX_JOUABLES } = await import('../js/donnees/niveaux.js');
+  assert.deepEqual(NIVEAUX_JOUABLES.map(n => n.id), ['k8', 'd1', 'd2', 'd3', 'd4', 'd5', 'd6', 'd7', 'd8', 'd9']);
+  assert.equal(NIVEAUX_JOUABLES[0].ceinture, 'Blanche → jaune');
+  assert.deepEqual(NIVEAUX_JOUABLES[0].couleurs, ['#ffffff', '#f2c230']);
+});
+
+// Orthographe des clubs français (FFTDA) demandée par Yoann le 2026-11-29.
+test('orthographe française des clubs : exemples', () => {
+  const mot = id => MOTS.find(m => m.id === id).mot;
+  assert.equal(mot('apkubi'), 'AP KOUBI');
+  assert.equal(mot('naranhi'), 'NARANHI SEUGUI');
+  assert.equal(mot('apchagi'), 'AP TCHAGUI');
+  assert.equal(mot('jireugi'), 'MOMTONG JIREUGUI');
+  assert.equal(mot('olgulmakki'), 'EULGOUL MAKKI');
+  assert.equal(mot('juchum'), 'JOUTCHOUM SEUGUI');
+  assert.equal(mot('dollyeo'), 'DOLLYO TCHAGUI');
+  assert.equal(mot('sonnalchigi'), 'SONNAL MOK TCHIGUI');
+  assert.equal(mot('deungjumeok'), 'DEUNG JOUMEOK');
+  assert.equal(mot('palkup'), 'PALKOUP TCHIGUI');
+  assert.equal(mot('kodureo'), 'KEODEUREO MAKKI');
+  assert.equal(mot('mejumeok'), 'MEJOUMEOK');
+  assert.equal(niveauParId('d7').poomsae, 'Tcheonkwon');
+  assert.equal(niveauParId('d8').poomsae, 'Hansou');
+  assert.equal(niveauParId('k8').poomsae, 'Taegeuk Il Jang'.replace('Taegeuk', 'Taegueug'));
+});
+
+test('orthographe : plus aucune ancienne écriture dans les mots, explications et poomsae', () => {
+  const ancien = /\b(SEOGI|KUBI|CHAGI|CHIGI|JIREUGI|OLGUL|JUMEOK|PALKUP|MUREUP|JUCHUM|TAEGEUK|JUNBI|CHEONKWON|HANSU|MEJUMEOK)\b/i;
+  for (const m of MOTS) for (const champ of ['mot', 'comment', 'ou'])
+    assert.doesNotMatch(m[champ], ancien, `${m.id} : ${champ} = ${m[champ]}`);
+  for (const n of NIVEAUX) assert.doesNotMatch(n.poomsae, ancien, n.id);
 });

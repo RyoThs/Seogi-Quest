@@ -1,7 +1,7 @@
 // Seogi Quest : chef d'orchestre (écrans, actions, enregistrement).
 import { NIVEAUX } from './donnees/niveaux.js';
 import { MOTS } from './donnees/mots.js';
-import { creerPartie, poserLettre, effacer, estComplet, estJuste, donnerIndice } from './logique/partie.js';
+import { creerPartie, poserLettre, effacer, estComplet, estJuste, donnerIndice, apresErreur } from './logique/partie.js';
 import { motsDuNiveau, marquerTrouve, majSerie } from './logique/progression.js';
 import { cartesDuJour, repondre } from './logique/revision.js';
 import { creerStockage } from './stockage.js';
@@ -97,7 +97,7 @@ function verifier() {
     afficher();
     setTimeout(() => {
       if (session?.statut !== 'faux') return;
-      session.partie = { ...p, reponse: p.reponse.filter(r => r.indice) };
+      session.partie = apresErreur(p);
       session.statut = 'joue';
       afficher();
     }, 900);

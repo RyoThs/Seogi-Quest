@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { normaliser, lettresDuMot, melangerLettres, creerPartie, poserLettre, effacer, estComplet, estJuste, donnerIndice } from '../js/logique/partie.js';
+import { normaliser, lettresDuMot, melangerLettres, creerPartie, poserLettre, effacer, estComplet, estJuste, donnerIndice, apresErreur } from '../js/logique/partie.js';
 
 test('normaliser enlève espaces et met en majuscules', () => {
   assert.equal(normaliser('Ap kubi'), 'APKUBI');
@@ -69,4 +69,22 @@ test('donnerIndice place la prochaine bonne lettre et la verrouille', () => {
   assert.ok(p.reponse[0].indice);
   p = effacer(p); // un indice ne s'efface pas
   assert.equal(p.reponse[0].lettre, 'A');
+});
+
+test('bug indice : après une erreur, la lettre donnée reste à sa place', () => {
+  // Le joueur tape le bon A, demande un indice (P), puis se trompe sur la fin.
+  let p = { mot: 'AP KUBI', solution: 'APKUBI', grille: [...'APKUBIXXXXXX'], reponse: [] };
+  p = poserLettre(p, 0);          // A (juste)
+  p = donnerIndice(p);            // P donné en 2e case
+  for (const i of [6, 7, 8, 9]) p = poserLettre(p, i); // XXXX : faux
+  assert.equal(estJuste(p), false);
+  const apres = apresErreur(p);
+  assert.deepEqual(apres.reponse.map(r => r.lettre), ['A', 'P']);
+  assert.equal(apres.reponse[1].indice, true);
+});
+
+test('après une erreur sans indice, tout est effacé', () => {
+  let p = { mot: 'AP', solution: 'AP', grille: [...'APXXXXXXXXXX'], reponse: [] };
+  p = poserLettre(poserLettre(p, 2), 3);
+  assert.deepEqual(apresErreur(p).reponse, []);
 });
