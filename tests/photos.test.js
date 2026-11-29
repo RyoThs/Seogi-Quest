@@ -10,7 +10,7 @@ const jusquA1erDan = new Set(NIVEAUX.slice(0, NIVEAUX.findIndex(n => n.id === 'd
 
 test('tous les mots jusqu\'au 1er dan ont des photos du mannequin', () => {
   for (const m of MOTS.filter(m => jusquA1erDan.has(m.niveau))) assert.ok(aDesPhotos(m.id), m.id);
-  assert.equal(PHOTOS.length, 31);
+  assert.equal(PHOTOS.length, 46); // 31 en v0.2.0, 46 (tous les mots) depuis la v0.4.0
 });
 
 test('chaque mot avec photos a bien ses 4 fichiers', () => {
@@ -39,15 +39,17 @@ test('le texte des images ne donne pas la réponse', () => {
   }
 });
 
+// Plus aucun vrai mot n'est sans photo (v0.4.0) : on vérifie le secours avec un mot fictif.
+const sansPhoto = { ...MOTS.find(m => m.id === 'hakdari'), id: 'mot-fictif-sans-photo' };
 test('un mot sans photos garde les dessins', () => {
-  const v = vuesDuMot(MOTS.find(m => m.id === 'hakdari'));
+  const v = vuesDuMot(sansPhoto);
   assert.equal(v.length, 4);
   assert.ok(v.every(s => s.startsWith('<svg')));
 });
 
 test('image principale : photo n°1 si elle existe, sinon le dessin', () => {
   assert.match(imagePrincipaleDuMot(MOTS.find(m => m.id === 'apchagi')), /apchagi-1\.jpg/);
-  assert.match(imagePrincipaleDuMot(MOTS.find(m => m.id === 'hakdari')), /^<svg/);
+  assert.match(imagePrincipaleDuMot(sansPhoto), /^<svg/);
 });
 
 test('tous les mots du jeu, du 8e keup au 9e dan, ont des photos du mannequin', () => {
