@@ -36,12 +36,31 @@ test('accueil : titre, bouton Reprendre et chiffres', async () => {
   await ctx.close();
 });
 
-test('niveaux : 8 ceintures puis 9 dans', async () => {
+test('niveaux : seulement le 8e keup (blanche → jaune) puis 9 dans', async () => {
   const { ctx, page } = await ouvrir('iPhone 13', '#/niveaux');
-  assert.equal(await page.locator('.niveau').count(), 8);
+  assert.equal(await page.locator('.niveau').count(), 1);
+  assert.match(await page.locator('.niveau').first().innerText(), /8e keup[\s\S]*Blanche → jaune/);
+  assert.match(await page.locator('.niveau .ceinture').first().getAttribute('style'), /#ffffff[\s\S]*#f2c230/);
   await page.getByRole('tab', { name: 'Dans' }).click();
   assert.equal(await page.locator('.niveau').count(), 9);
   assert.match(await page.locator('.niveau').first().innerText(), /1er dan[\s\S]*Koryo/);
+  await ctx.close();
+});
+
+test('bug indice : la lettre donnée reste à sa place après une erreur', async () => {
+  const { ctx, page, erreurs } = await ouvrir('iPhone 13', '#/jeu/k8');
+  const mot = (await page.locator('[data-solution]').getAttribute('data-solution')).replace(/ /g, '');
+  await page.locator(`.tuile[data-lettre="${mot[0]}"]`).first().click();   // 1re lettre juste
+  await page.getByRole('button', { name: /Indice/ }).click();              // 2e lettre donnée
+  while (await page.locator('.case.pleine').count() < mot.length)          // on remplit n'importe comment
+    await page.locator('.tuile:not([disabled])').last().click();
+  await page.waitForTimeout(1200);
+  const lettres = await page.locator('.case.pleine').allInnerTexts();
+  if (!(await page.getByText('Trouvé').count())) {
+    assert.deepEqual(lettres, [mot[0], mot[1]]);
+    assert.equal(await page.locator('.case').nth(1).getAttribute('class'), 'case pleine indice');
+  }
+  assert.deepEqual(erreurs, []);
   await ctx.close();
 });
 
@@ -145,6 +164,15 @@ for (const tel of Object.keys(TELEPHONES)) {
     await ctx.close();
   });
 }
+
+test('iPhone SE : les mots les plus longs (JEBIPOUM MOK TCHIGUI) tiennent dans l\'écran', async () => {
+  const { ctx, page } = await ouvrir('iPhone SE', '#/jeu/d3');
+  while ((await page.locator('[data-solution]').getAttribute('data-solution')) !== 'JEBIPOUM MOK TCHIGUI')
+    await page.getByRole('button', { name: /Passer/ }).click();
+  const bas = await page.locator('.outils').boundingBox();
+  assert.ok(bas.y + bas.height <= page.viewportSize().height, `outils hors écran : ${bas.y + bas.height}`);
+  await ctx.close();
+});
 
 test('hors ligne : après une 1re visite, l\'appli s\'ouvre sans internet', async () => {
   const { ctx, page } = await ouvrir();

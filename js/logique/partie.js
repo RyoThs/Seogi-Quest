@@ -55,3 +55,10 @@ export function donnerIndice(p) {
   if (i === undefined) return p;
   return { ...p, reponse: [...gardees, { lettre: p.solution[n], case: i, indice: true }] };
 }
+
+// Après une réponse fausse : on garde le début jusqu'à la dernière lettre donnée
+// par un indice (ces lettres sont justes), pour que l'indice reste à sa place.
+export function apresErreur(p) {
+  const dernier = p.reponse.map(r => !!r.indice).lastIndexOf(true);
+  return { ...p, reponse: p.reponse.slice(0, dernier + 1) };
+}
