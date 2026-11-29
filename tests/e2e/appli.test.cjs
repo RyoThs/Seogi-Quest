@@ -36,14 +36,18 @@ test('accueil : titre, bouton Reprendre et chiffres', async () => {
   await ctx.close();
 });
 
-test('niveaux : 8 ceintures de couleur puis 9 dans', async () => {
+test('niveaux : 8 keups avec le passage de ceinture (blanche → jaune…) puis 9 dans', async () => {
   const { ctx, page } = await ouvrir('iPhone 13', '#/niveaux');
   assert.equal(await page.locator('.niveau').count(), 8);
-  assert.match(await page.locator('.niveau').first().innerText(), /8e keup[\s\S]*Ceinture jaune/);
-  assert.match(await page.locator('.niveau .ceinture').nth(1).getAttribute('style'), /#f2c230[\s\S]*#2e8b4a/);
+  const premier = page.locator('.niveau').first();
+  assert.match(await premier.innerText(), /8e keup[\s\S]*Blanche → jaune/);
+  assert.equal(await premier.locator('.ceinture').count(), 2);
+  assert.match(await premier.locator('.ceinture').first().getAttribute('style'), /#ffffff/);
+  assert.match(await page.locator('.niveau').nth(1).locator('.ceinture').nth(1).getAttribute('style'), /#f2c230[\s\S]*#2e8b4a/);
   await page.getByRole('tab', { name: 'Dans' }).click();
   assert.equal(await page.locator('.niveau').count(), 9);
-  assert.match(await page.locator('.niveau').first().innerText(), /1er dan[\s\S]*Koryo/);
+  assert.match(await page.locator('.niveau').first().innerText(), /1er dan[\s\S]*Rouge bande noire → noire[\s\S]*Koryo/);
+  assert.equal(await page.locator('.niveau').nth(1).locator('.ceinture').count(), 1);
   await ctx.close();
 });
 
