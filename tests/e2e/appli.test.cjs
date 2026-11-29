@@ -251,6 +251,43 @@ test('poomsae dans l\'ordre : Taegueug Il Jang en entier, une erreur comptée', 
   await ctx.close();
 });
 
+test('progression : l\'accueil dit combien de mots il reste avant la ceinture', async () => {
+  const { ctx, page } = await ouvrir('iPhone 13');
+  assert.equal(await page.locator('.objectif').innerText(), 'Encore 7 mots pour la ceinture jaune');
+  await ctx.close();
+});
+
+async function voixSimulee(page, langue) {
+  await page.addInitScript(l => {
+    window.__dit = [];
+    Object.defineProperty(window, 'speechSynthesis', { configurable: true, value: { getVoices: () => [{ lang: l, name: 'essai' }], cancel() {}, speak: u => window.__dit.push([u.text, u.lang]) } });
+    window.SpeechSynthesisUtterance = function (t) { this.text = t; };
+  }, langue);
+}
+
+test('prononciation : « Écouter » dit le mot en coréen', async () => {
+  const { ctx, page, erreurs } = await ouvrir('iPhone 13', '#/apropos');
+  await voixSimulee(page, 'ko-KR');
+  await page.goto(serveur.url + '#/jeu/k8'); await page.reload();
+  const mot = await page.locator('[data-solution]').getAttribute('data-solution');
+  await taper(page, mot);
+  await page.getByRole('button', { name: /Écouter/ }).click();
+  const hangul = await page.locator('.traduction [lang="ko"]').innerText();
+  assert.deepEqual(await page.evaluate(() => window.__dit), [[hangul, 'ko-KR']]);
+  assert.deepEqual(erreurs, []);
+  await ctx.close();
+});
+
+test('prononciation : sans voix coréenne, le joueur est prévenu', async () => {
+  const { ctx, page } = await ouvrir('iPhone 13', '#/apropos');
+  await voixSimulee(page, 'en-US');
+  await page.goto(serveur.url + '#/jeu/k8'); await page.reload();
+  await taper(page, await page.locator('[data-solution]').getAttribute('data-solution'));
+  await page.getByRole('button', { name: /Écouter/ }).click();
+  assert.match(await page.locator('#message').innerText(), /voix coréenne/);
+  await ctx.close();
+});
+
 test('hors ligne : après une 1re visite, l\'appli s\'ouvre sans internet', async () => {
   const { ctx, page } = await ouvrir();
   await page.evaluate(() => navigator.serviceWorker.ready);

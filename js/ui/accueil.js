@@ -1,6 +1,6 @@
 import { NIVEAUX, textePassage } from '../donnees/niveaux.js';
 import { MOTS } from '../donnees/mots.js';
-import { avancement, totalTrouves } from '../logique/progression.js';
+import { avancement, totalTrouves, texteObjectif } from '../logique/progression.js';
 import { cartesDuJour } from '../logique/revision.js';
 import { imagePrincipaleDuMot as imagePrincipale } from '../dessin/images.js';
 import { proteger, echapper } from './cloison.js';
@@ -21,7 +21,8 @@ export function ecranAccueil({ etat, aujourdhui, panne }) {
     if (panne === 'reprise') throw new Error('panne volontaire');
     return `<div class="carte reprise"><div class="illus">${imagePrincipale(premier)}</div><div class="infos">
       <div class="ligne-niv"><div>${echapper(niv.nom)}<small>${echapper(textePassage(niv.id))} · ${echapper(niv.poomsae)}</small></div><span>${a.trouves} / ${a.total}</span></div>
-      <div class="barre"><i style="width:${Math.round((100 * a.trouves) / a.total)}%"></i></div></div></div>`;
+      <div class="barre"><i style="width:${Math.round((100 * a.trouves) / a.total)}%"></i></div>
+      <div class="objectif">${echapper(texteObjectif(a, niv))}</div></div></div>`;
   });
   const stats = proteger('Tes chiffres', () => {
     if (panne === 'stats') throw new Error('panne volontaire');
