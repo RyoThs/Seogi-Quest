@@ -1,15 +1,17 @@
 // Service worker : garde l'appli dans le téléphone pour jouer sans internet.
 // À chaque nouvelle version : changer VERSION et ajouter les nouveaux fichiers à FICHIERS.
-const VERSION = 'seogi-quest-v0.4.1';
+const VERSION = 'seogi-quest-v0.5.0';
 const FICHIERS = [
-  './', './index.html', './manifest.webmanifest', './css/style.css?v=0.4.1', './js/app.js?v=0.4.1',
+  './', './index.html', './manifest.webmanifest', './css/style.css?v=0.5.0', './js/app.js?v=0.5.0',
   './js/stockage.js', './js/donnees/niveaux.js', './js/donnees/mots.js',
   './js/logique/partie.js', './js/logique/progression.js', './js/logique/revision.js',
   './js/dessin/poses.js', './js/dessin/personnage.js', './js/dessin/vues.js',
   './js/donnees/photos.js', './js/dessin/images.js', './js/ui/apropos.js', './images/mots/liste.json',
-  './js/ui/cloison.js', './js/ui/icones.js', './js/ui/fiche.js', './js/ui/accueil.js', './js/ui/niveaux.js', './js/ui/jeu.js', './js/ui/revision.js',
+  './js/ui/cloison.js', './js/ui/icones.js', './js/ui/fiche.js', './js/ui/accueil.js', './js/ui/jeu.js', './js/ui/revision.js',
   './js/logique/qcm.js', './js/donnees/vocabulaire.js', './js/ui/qcm.js', './js/ui/entrainement.js',
   './js/donnees/poomsae.js', './js/logique/poomsae.js', './js/ui/poomsae.js', './js/logique/voix.js',
+  './js/logique/parcours.js', './js/logique/jour.js', './js/logique/sceaux.js',
+  './js/ui/ceinture.js', './js/ui/jour.js', './js/ui/grade.js', './js/ui/parcours.js', './js/ui/sceaux.js',
   './icones/icone-180.png', './icones/icone-192.png', './icones/icone-512.png', './icones/icone-512-masque.png',
 ];
 // Les photos du mannequin sont listées dans images/mots/liste.json (vérifié par un test).

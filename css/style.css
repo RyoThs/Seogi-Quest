@@ -20,7 +20,7 @@ h1 { font-size: 30px; font-weight: 800; letter-spacing: -.6px; margin: 4px 0 0; 
 .carte { background: var(--carte); border-radius: 20px; box-shadow: var(--ombre); overflow: hidden; }
 .illus svg, .illus img { display: block; width: 100%; height: 100%; }
 .illus img { object-fit: cover; background: #ebe6dc; }
-.reprise .illus img, .fiche .illus img, .carte-rev .illus img { object-fit: contain; }
+.fiche .illus img, .carte-rev .illus img { object-fit: contain; }
 .texte-page { padding: 16px; font-size: 14px; line-height: 1.55; color: #3d3830; margin-top: 6px; }
 .texte-page h3 { font-size: 13px; color: var(--rouge); margin: 12px 0 4px; }
 .texte-page h3:first-child { margin-top: 0; }
@@ -36,29 +36,11 @@ h1 { font-size: 30px; font-weight: 800; letter-spacing: -.6px; margin: 4px 0 0; 
 .haut .retour { color: var(--gris); padding-left: 0; }
 .vide { text-align: center; color: var(--gris); padding: 40px 12px; line-height: 1.5; }
 
-/* ----- accueil ----- */
-.reprise { margin-top: 16px; }
-.reprise .illus { height: 210px; }
-.reprise .infos { padding: 14px 16px; }
-.ligne-niv { display: flex; justify-content: space-between; align-items: center; font-weight: 600; margin-bottom: 10px; }
-.ligne-niv small { display: block; font-weight: 400; font-size: 12px; color: var(--gris); margin-top: 2px; }
-.ligne-niv span { color: var(--gris); font-size: 13px; }
-.stats { display: flex; gap: 10px; margin-top: 14px; }
-.stats div { flex: 1; background: var(--carte); border-radius: 14px; padding: 10px 12px; box-shadow: var(--ombre-petite); font-size: 11px; color: var(--gris); }
-.stats b { display: block; font-size: 20px; color: var(--encre); }
-
-/* ----- niveaux ----- */
-.onglets { display: flex; background: #ece6da; border-radius: 12px; padding: 4px; margin: 6px 0 14px; }
-.onglets button { flex: 1; border: 0; background: none; padding: 9px; border-radius: 9px; font-weight: 600; color: var(--gris); }
-.onglets [aria-selected="true"] { background: var(--carte); color: var(--encre); box-shadow: 0 2px 6px rgba(0,0,0,.08); }
+/* ----- listes (vocabulaire) ----- */
 .niveau { display: flex; align-items: center; gap: 12px; width: 100%; border: 0; text-align: left; background: var(--carte); border-radius: 16px; padding: 12px 14px; margin-bottom: 10px; box-shadow: var(--ombre-petite); }
 .niveau .ceinture { width: 34px; height: 11px; border-radius: 3px; flex: none; box-shadow: inset 0 0 0 1px rgba(0,0,0,.12); }
-.niveau .ceintures { display: flex; flex-direction: column; gap: 5px; flex: none; } /* ceinture d'avant au-dessus, ceinture obtenue en dessous */
 .niveau .nom { flex: 1; font-weight: 600; }
 .niveau small { display: block; font-weight: 400; font-size: 12px; color: var(--gris); margin-top: 2px; }
-.niveau .compte { font-size: 12px; color: var(--gris); width: 64px; text-align: right; }
-.niveau .compte .barre { margin-top: 6px; }
-.niveau.fini .compte { color: var(--vert); font-weight: 600; }
 
 /* ----- partie ----- */
 .images { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; width: min(100%, calc(100dvh - 330px)); margin: 4px auto 0; }
@@ -125,8 +107,6 @@ h1 { font-size: 30px; font-weight: 800; letter-spacing: -.6px; margin: 4px 0 0; 
 .note span { font-weight: 700; color: var(--rouge); }
 .note small { color: var(--gris); }
 /* Poomsae dans l'ordre */
-.trois { gap: 8px; }
-.trois .btn { font-size: 14px; padding: 13px 4px; }
 .intro.petit { font-size: 13px; margin-top: 12px; }
 .faits { list-style: decimal; margin: 10px 0 0; padding: 12px 14px 12px 34px; background: var(--carte); border-radius: 14px; box-shadow: var(--ombre-petite); color: var(--gris); font-size: 14px; line-height: 1.7; min-height: 48px; }
 .faits .vide-liste { list-style: none; margin-left: -20px; }
@@ -135,5 +115,66 @@ h1 { font-size: 30px; font-weight: 800; letter-spacing: -.6px; margin: 4px 0 0; 
 .choix-ordre { border: 0; text-align: left; padding: 14px; border-radius: 12px; background: var(--carte); box-shadow: var(--ombre-petite); font-weight: 600; font-size: 15px; color: var(--encre); }
 .choix-ordre.faux { box-shadow: inset 0 0 0 2px var(--rouge); color: var(--rouge); opacity: .7; }
 /* Progression et prononciation */
-.objectif { font-size: 12px; color: var(--rouge); font-weight: 600; margin-top: 8px; }
 .ecouter { margin: 6px auto 0; display: flex; }
+
+/* ----- v0.5 : accueil, grade, parcours, sceaux ----- */
+.jour { display: flex; align-items: center; gap: 14px; padding: 12px 16px; margin-top: 14px; }
+.anneau { --part: 0%; width: 56px; height: 56px; flex: none; border-radius: 50%; display: grid; place-items: center; background: conic-gradient(var(--rouge) 0 var(--part), var(--ligne) var(--part)); }
+.anneau span { width: 43px; height: 43px; border-radius: 50%; background: var(--carte); display: grid; place-items: center; font-weight: 800; font-size: 14px; }
+.jour-texte { flex: 1; min-width: 0; }
+.jour-texte small { display: block; color: var(--gris); font-size: 13px; margin-top: 1px; }
+.semaine { display: flex; gap: 5px; margin-top: 7px; }
+.semaine i { width: 24px; height: 24px; border-radius: 7px; background: var(--ligne); font-style: normal; font-size: 11px; font-weight: 700; color: var(--gris); display: grid; place-items: center; }
+.semaine i.fait { background: var(--encre); color: #fff; }
+.semaine i.auj:not(.fait) { background: var(--carte); color: var(--rouge); box-shadow: inset 0 0 0 2px var(--rouge); }
+.carte-grade { padding: 12px 16px 4px; margin-top: 12px; }
+.grade { display: flex; align-items: center; gap: 12px; padding-bottom: 10px; }
+.grade b { font-size: 18px; }
+.grade small { display: block; color: var(--gris); font-size: 13px; margin-top: 2px; }
+.grade .photo { width: 52px; height: 52px; flex: none; border-radius: 12px; overflow: hidden; }
+.grade .photo img { object-fit: cover; object-position: center 20%; }
+.etape { display: flex; align-items: center; gap: 12px; width: 100%; border: 0; border-top: 1px solid var(--ligne); background: none; text-align: left; padding: 9px 0; }
+.rond { width: 28px; height: 28px; flex: none; border-radius: 50%; display: grid; place-items: center; font-weight: 700; font-size: 13px; background: var(--ligne); color: var(--gris); }
+.rond svg { width: 15px; height: 15px; }
+.etape.fait .rond { background: var(--vert); color: #fff; }
+.etape.encours .rond { background: var(--encre); color: #fff; }
+.etape .t { flex: 1; }
+.etape .t b { display: block; font-size: 15px; }
+.etape.attente .t b { color: var(--gris); }
+.etape .t small { display: block; color: var(--gris); font-size: 12.5px; margin-top: 1px; }
+.liens { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 14px; margin-top: 12px; }
+.liens .btn-texte { color: var(--gris); }
+.pas { display: flex; align-items: center; gap: 12px; width: 100%; border: 0; background: none; text-align: left; padding: 10px 12px; border-radius: 14px; margin-bottom: 4px; }
+.pas .ceinture { width: 40px; height: 12px; border-radius: 3px; flex: none; box-shadow: inset 0 0 0 1px rgba(0,0,0,.14); }
+.pas .n { flex: 1; font-weight: 600; }
+.pas small { display: block; font-weight: 400; font-size: 12.5px; color: var(--gris); margin-top: 1px; }
+.pas.ici { background: var(--carte); box-shadow: var(--ombre-petite); }
+.pas.ferme { opacity: .45; }
+.pas .ok { color: var(--vert); display: flex; }
+.pas .fleche { color: var(--gris); font-size: 20px; }
+.prochain { padding: 14px 16px; margin: 4px 0 16px; }
+.prochain b { font-size: 15px; }
+.prochain .barre { height: 7px; margin: 8px 0 5px; }
+.prochain small { color: var(--gris); font-size: 13px; }
+.sceaux { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px 10px; }
+.sc { text-align: center; font-size: 12px; }
+.sc b { display: block; margin-top: 6px; }
+.sc small { display: block; color: var(--gris); font-size: 11px; margin-top: 1px; }
+.tampon { width: 70px; height: 70px; margin: 0 auto; border-radius: 13px; display: grid; place-items: center; font-size: 19px; font-weight: 800; color: #cfc7b8; box-shadow: inset 0 0 0 2px #d6cfc1; }
+.sc.gagne .tampon, .gagne-un .tampon { background: var(--rouge); color: #fff; box-shadow: inset 0 0 0 3px rgba(255,255,255,.35); transform: rotate(-4deg); }
+.tampon.de-ceinture { color: var(--encre); text-shadow: 0 0 6px rgba(255,255,255,.9); }
+.sc:not(.gagne) .tampon.de-ceinture { opacity: .3; box-shadow: none; }
+.sc:not(.gagne) b { color: var(--gris); }
+.fete { text-align: center; padding-top: 18px; }
+.note-grande { font-size: 52px; font-weight: 800; color: var(--vert); }
+.fete h2 { font-size: 26px; margin: 4px 0; }
+.fete p { color: var(--gris); margin: 0; }
+.ceinture-grande { display: block; width: 200px; height: 40px; border-radius: 8px; margin: 20px auto; box-shadow: var(--ombre-petite), inset 0 0 0 1px rgba(0,0,0,.12); }
+.gagnes { padding: 6px 16px; text-align: left; }
+.gagne-un { display: flex; align-items: center; gap: 14px; padding: 10px 0; }
+.gagne-un + .gagne-un { border-top: 1px solid var(--ligne); }
+.gagne-un .tampon { width: 54px; height: 54px; margin: 0; font-size: 15px; flex: none; }
+.gagne-un small { display: block; color: var(--gris); font-size: 13px; margin-top: 2px; }
+.prochaine { display: flex; align-items: center; gap: 12px; padding: 14px 16px; margin-top: 12px; text-align: left; }
+.prochaine .ceinture { width: 40px; height: 12px; border-radius: 3px; flex: none; box-shadow: inset 0 0 0 1px rgba(0,0,0,.14); }
+.prochaine small { display: block; color: var(--gris); font-size: 13px; }

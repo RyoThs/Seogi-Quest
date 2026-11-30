@@ -25,3 +25,13 @@ test('fiche du professeur : l\'ordre des mouvements de chaque poomsae et le voca
   }
   for (const c of VOCABULAIRE) for (const m of c.mots) assert.ok(md.includes(`| ${m.mot} | ${m.hangul} | ${m.fr} |`), m.mot);
 });
+
+test('fiche du professeur : le coréen des sceaux, une fois chacun, avec son sens', async () => {
+  const { SCEAUX } = await import('../js/logique/sceaux.js');
+  const fiche = ficheProfesseur(NIVEAUX, MOTS, [], [], SCEAUX);
+  assert.match(fiche, /## Sceaux à collectionner/);
+  assert.match(fiche, /\| 하나 \| un \| Premier mot \|  \|/);
+  assert.match(fiche, /\| 띠 \| ceinture \| Ceinture jaune, Ceinture jaune bande verte/);
+  assert.equal(fiche.match(/\| 띠 \|/g).length, 1);
+  assert.equal(fiche.match(/^\| (하나|셋|일곱|다섯|여덟|열|품새|띠) \|/gm).length, 8);
+});

@@ -8,11 +8,11 @@ import { proteger, echapper } from './cloison.js';
 export function ecranJeu(session) {
   const niv = niveauParId(session.niveauId);
   const mot = session.liste[session.index];
-  const haut = `<div class="haut"><button class="btn-texte retour" data-action="aller" data-vers="#/niveaux${niv.type === 'dan' ? '/dan' : ''}">${ICONES.retour}${echapper(niv.nom)}</button><span>${session.index + 1} / ${session.liste.length}</span></div>`;
+  const haut = `<div class="haut"><button class="btn-texte retour" data-action="aller" data-vers="#/grade/${niv.id}">${ICONES.retour}${echapper(niv.nom)}</button><span>${session.index + 1} / ${session.liste.length}</span></div>`;
   if (session.statut === 'trouve') {
     const dernier = session.index >= session.liste.length - 1;
     return haut + `<span class="trouve">${ICONES.coche}Trouvé</span>${ficheMot(mot)}
-      <button class="btn" data-action="suivant">${dernier ? 'Niveau terminé · Voir les niveaux' : 'Mot suivant'}</button>`;
+      <button class="btn" data-action="suivant">${dernier ? 'Mots terminés · Retour au grade' : 'Mot suivant'}</button>`;
   }
   const p = session.partie;
   const mots = lettresDuMot(mot.mot);
