@@ -3,7 +3,10 @@ import { ajouterJours } from './revision.js';
 
 export const PAR_NIVEAU = 8;
 
-export const etatVide = () => ({ niveaux: {}, revision: {}, serie: { jours: 0, dernier: null } });
+export const etatVide = () => ({
+  niveaux: {}, revision: {}, serie: { jours: 0, dernier: null },
+  examens: {}, poomsae: {}, jours: [], jour: { date: null, fait: 0 }, objectifs: 0, sues: 0, sceaux: {},
+});
 
 // Nouveaux mots du niveau d'abord, puis des mots des niveaux d'avant (révision).
 export function motsDuNiveau(niveaux, mots, id, hasard = Math.random) {
@@ -51,7 +54,26 @@ export function reparerEtat(brut) {
     for (const [k, v] of Object.entries(brut.revision))
       if (!RESERVEES.has(k) && v && Number.isInteger(v.boite) && typeof v.prochaine === 'string') e.revision[k] = { boite: v.boite, prochaine: v.prochaine };
   if (brut.serie && Number.isInteger(brut.serie.jours)) e.serie = { jours: brut.serie.jours, dernier: typeof brut.serie.dernier === 'string' ? brut.serie.dernier : null };
+  reparerV5(brut, e);
   return e;
+}
+
+const objet = v => v && typeof v === 'object' && !Array.isArray(v);
+const entrees = o => Object.entries(o).filter(([k]) => !RESERVEES.has(k));
+const entier = v => Number.isInteger(v) && v >= 0;
+const date = v => typeof v === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v);
+
+// Données ajoutées en v0.5 (parcours, entraînement du jour, sceaux).
+function reparerV5(brut, e) {
+  if (objet(brut.examens))
+    for (const [k, v] of entrees(brut.examens))
+      if (objet(v) && entier(v.bonnes) && entier(v.total) && v.bonnes <= v.total) e.examens[k] = { bonnes: v.bonnes, total: v.total };
+  if (objet(brut.poomsae)) for (const [k, v] of entrees(brut.poomsae)) if (entier(v)) e.poomsae[k] = v;
+  if (Array.isArray(brut.jours)) e.jours = brut.jours.filter(date).slice(-14);
+  if (objet(brut.jour) && date(brut.jour.date) && entier(brut.jour.fait)) e.jour = { date: brut.jour.date, fait: brut.jour.fait };
+  if (entier(brut.objectifs)) e.objectifs = brut.objectifs;
+  if (entier(brut.sues)) e.sues = brut.sues;
+  if (objet(brut.sceaux)) for (const [k, v] of entrees(brut.sceaux)) if (date(v)) e.sceaux[k] = v;
 }
 
 // Objectif affiché sur l'accueil : combien de mots avant la prochaine ceinture (ou le prochain dan).
