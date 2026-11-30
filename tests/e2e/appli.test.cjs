@@ -412,6 +412,21 @@ test('prononciation : sans voix coréenne, le joueur est prévenu', async () => 
   await ctx.close();
 });
 
+test('bug : installer Seogi Quest n\'efface pas la mémoire hors ligne des autres applis du même site (LISTO…)', async () => {
+  const ctx = await navigateur.newContext({ ...TELEPHONES['iPhone 13'] });
+  const page = await ctx.newPage();
+  await page.goto(serveur.url.replace('/Seogi-Quest/', '/autre-appli')); // même site, autre appli
+  await page.evaluate(async () => { const c = await caches.open('listo-v0.16.2'); await c.put('/listo/', new Response('liste')); });
+  await page.goto(serveur.url);
+  await page.evaluate(() => navigator.serviceWorker.ready);
+  await page.waitForFunction(() => navigator.serviceWorker.controller !== null); // activation terminée
+  await page.waitForTimeout(500);
+  const cles = await page.evaluate(() => caches.keys());
+  assert.ok(cles.includes('listo-v0.16.2'), `mémoire de LISTO effacée : ${cles}`);
+  assert.ok(cles.some(k => k.startsWith('seogi-quest-')));
+  await ctx.close();
+});
+
 test('hors ligne : après une 1re visite, l\'appli s\'ouvre sans internet', async () => {
   const { ctx, page } = await ouvrir();
   await page.evaluate(() => navigator.serviceWorker.ready);
