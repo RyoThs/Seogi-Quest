@@ -20,6 +20,16 @@ async function ouvrir(tel = 'iPhone 13', chemin = '') {
   return { ctx, page, erreurs };
 }
 
+// Ouvre l'appli avec une progression déjà enregistrée dans le téléphone
+async function ouvrirAvec(tel, etat, chemin = '') {
+  const o = await ouvrir(tel, '#/apropos');
+  await o.page.evaluate(e => localStorage.setItem('seogi-quest', JSON.stringify(e)), etat);
+  await o.page.reload(); // l'appli lit la progression au démarrage
+  await o.page.goto(serveur.url + chemin);
+  return o;
+}
+const MOTS_K8 = () => import('../../js/donnees/mots.js').then(m => m.MOTS.filter(x => x.niveau === 'k8'));
+
 // Tape un mot avec les tuiles de lettres
 async function taper(page, mot) {
   for (const l of mot.replace(/ /g, '')) {
@@ -27,27 +37,130 @@ async function taper(page, mot) {
   }
 }
 
-test('accueil : titre, bouton Reprendre et chiffres', async () => {
+test('accueil : entraînement du jour, grade en cours avec 3 épreuves, Continuer et Réviser', async () => {
   const { ctx, page, erreurs } = await ouvrir();
   await page.getByRole('heading', { name: /Seogi Quest/ }).waitFor();
-  await page.getByRole('button', { name: 'Reprendre' }).waitFor();
-  assert.match(await page.locator('.stats').innerText(), /0\s*mots/);
+  assert.match(await page.locator('.jour').innerText(), /Entraînement du jour/);
+  assert.match(await page.locator('.jour .anneau').innerText(), /0\s*\/\s*5/);
+  assert.equal(await page.locator('.semaine i').count(), 7);
+  assert.match(await page.locator('.grade').innerText(), /Vers la ceinture jaune[\s\S]*8e keup/);
+  assert.deepEqual(await page.locator('.etape .t b').allInnerTexts(), ['Les mots', "L'ordre du poomsae", "L'examen"]);
+  await page.getByRole('button', { name: 'Continuer · les mots' }).waitFor();
+  await page.getByRole('button', { name: /^Réviser/ }).waitFor();
+  for (const lien of ['Parcours', 'Mes sceaux', 'Vocabulaire', 'À propos']) await page.getByRole('button', { name: new RegExp(`^${lien}`) }).waitFor();
+  assert.equal(await page.getByRole('button', { name: 'Examen', exact: true }).count(), 0, 'plus de menu Examen séparé');
   assert.deepEqual(erreurs, []);
   await ctx.close();
 });
 
-test('niveaux : 8 keups avec le passage de ceinture (blanche → jaune…) puis 9 dans', async () => {
-  const { ctx, page } = await ouvrir('iPhone 13', '#/niveaux');
-  assert.equal(await page.locator('.niveau').count(), 8);
-  const premier = page.locator('.niveau').first();
-  assert.match(await premier.innerText(), /8e keup[\s\S]*Blanche → jaune/);
-  assert.equal(await premier.locator('.ceinture').count(), 2);
-  assert.match(await premier.locator('.ceinture').first().getAttribute('style'), /#ffffff/);
-  assert.match(await page.locator('.niveau').nth(1).locator('.ceinture').nth(1).getAttribute('style'), /#f2c230[\s\S]*#2e8b4a/);
-  await page.getByRole('tab', { name: 'Dans' }).click();
-  assert.equal(await page.locator('.niveau').count(), 9);
-  assert.match(await page.locator('.niveau').first().innerText(), /1er dan[\s\S]*Rouge bande noire → noire[\s\S]*Koryo/);
-  assert.equal(await page.locator('.niveau').nth(1).locator('.ceinture').count(), 1);
+test('accueil iPhone SE : le bouton Continuer est visible sans faire défiler', async () => {
+  const { ctx, page } = await ouvrir('iPhone SE');
+  const b = await page.getByRole('button', { name: /^Continuer/ }).boundingBox();
+  assert.ok(b.y + b.height <= page.viewportSize().height, `bouton à ${b.y + b.height}px`);
+  await ctx.close();
+});
+
+test('parcours : blanche, 8 ceintures avec leurs couleurs, la mienne en avant, les suivantes verrouillées', async () => {
+  const { ctx, page } = await ouvrir('iPhone 13', '#/niveaux'); // l'ancienne adresse mène au parcours
+  await page.getByText('Mon parcours').waitFor();
+  assert.equal(await page.locator('.pas').count(), 10); // blanche + 8 keups + ligne des dans
+  assert.match(await page.locator('.pas').first().innerText(), /Blanche[\s\S]*départ/);
+  assert.match(await page.locator('.pas').first().locator('.ceinture').getAttribute('style'), /#ffffff/);
+  assert.match(await page.locator('.pas.ici').innerText(), /Jaune · 8e keup[\s\S]*Taegueug Il Jang/);
+  assert.match(await page.locator('.pas').nth(2).locator('.ceinture').getAttribute('style'), /#f2c230[\s\S]*#2e8b4a/);
+  assert.equal(await page.locator('.pas.ferme').count(), 7);
+  await page.locator('.pas').nth(2).click();
+  assert.match(await page.locator('#message').innerText(), /Réussis l'examen du 8e keup/);
+  await page.locator('.pas', { hasText: 'Ceinture noire' }).click();
+  assert.equal(await page.locator('.pas').count(), 9);
+  assert.match(await page.locator('.pas').first().innerText(), /1er dan[\s\S]*Koryo/);
+  await ctx.close();
+});
+
+test('verrou : un grade fermé tapé dans l\'adresse ramène à l\'accueil avec un message', async () => {
+  const { ctx, page, erreurs } = await ouvrir('iPhone 13', '#/jeu/k6');
+  await page.getByRole('button', { name: /^Continuer/ }).waitFor();
+  assert.match(await page.locator('#message').innerText(), /pas encore ouvert/);
+  await page.goto(serveur.url + '#/examen/k5');
+  await page.getByRole('button', { name: /^Continuer/ }).waitFor();
+  assert.deepEqual(erreurs, []);
+  await ctx.close();
+});
+
+test('passage de grade : mots et poomsae faits → examen sans faute → ceinture jaune, 2 sceaux, 7e keup ouvert', async () => {
+  const mots = await MOTS_K8();
+  const { ctx, page, erreurs } = await ouvrirAvec('iPhone 13', { niveaux: { k8: mots.map(m => m.id) }, poomsae: { k8: 1 } });
+  await page.getByRole('button', { name: "Continuer · l'examen" }).click();
+  for (let i = 0; i < mots.length; i++) {
+    const src = await page.locator('.qcm .illus img').getAttribute('src');
+    const bon = mots.find(m => src.includes(`/${m.id}-`)).mot;
+    await page.locator('.choix', { hasText: new RegExp(`^${bon}$`) }).click();
+    await page.getByRole('button', { name: /Question suivante|Voir ma note/ }).click();
+  }
+  await page.getByRole('heading', { name: 'Ceinture jaune gagnée' }).waitFor();
+  assert.match(await page.locator('.gagnes').innerText(), /Ceinture jaune[\s\S]*Examen parfait/);
+  await page.getByRole('button', { name: 'Commencer le 7e keup' }).click();
+  await page.locator('.images').waitFor();
+  assert.match(await page.locator('.haut').innerText(), /7e keup/);
+  await page.goto(serveur.url + '#/');
+  assert.match(await page.locator('.grade').innerText(), /Vers la ceinture jaune bande verte/);
+  assert.deepEqual(erreurs, []);
+  await ctx.close();
+});
+
+test('bug : un sceau gagné pendant l\'examen est montré sur l\'écran de la ceinture, sans bandeau qui cache le bouton', async () => {
+  const mots = await MOTS_K8();
+  const d = new Date(), auj = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  const { ctx, page } = await ouvrirAvec('iPhone SE', { niveaux: { k8: mots.map(m => m.id) }, poomsae: { k8: 1 }, objectifs: 4, jour: { date: auj, fait: 4 } }, '#/examen/k8');
+  for (let i = 0; i < mots.length; i++) {
+    const src = await page.locator('.qcm .illus img').getAttribute('src');
+    const bon = mots.find(m => src.includes(`/${m.id}-`)).mot;
+    await page.locator('.choix', { hasText: new RegExp(`^${bon}$`) }).click();
+    await page.getByRole('button', { name: /Question suivante|Voir ma note/ }).click();
+  }
+  await page.getByRole('heading', { name: 'Ceinture jaune gagnée' }).waitFor();
+  assert.match(await page.locator('.gagnes').innerText(), /5 entraînements/);
+  assert.equal(await page.locator('#message').isVisible(), false, 'aucun bandeau par-dessus');
+  await ctx.close();
+});
+
+test('examen raté : la note s\'affiche et le grade suivant reste fermé', async () => {
+  const mots = await MOTS_K8();
+  const { ctx, page } = await ouvrirAvec('iPhone 13', { niveaux: { k8: mots.map(m => m.id) } }, '#/examen/k8');
+  for (let i = 0; i < mots.length; i++) {
+    const src = await page.locator('.qcm .illus img').getAttribute('src');
+    const bon = mots.find(m => src.includes(`/${m.id}-`)).mot;
+    await page.locator('.choix').filter({ hasNotText: new RegExp(`^${bon}$`) }).first().click();
+    await page.getByRole('button', { name: /Question suivante|Voir ma note/ }).click();
+  }
+  assert.match(await page.locator('.note').innerText(), /0 \/ 7[\s\S]*À retravailler/);
+  await page.goto(serveur.url + '#/parcours');
+  assert.equal(await page.locator('.pas.ferme').count(), 7);
+  await ctx.close();
+});
+
+test('entraînement du jour : un mot trouvé compte 1/5, le jour est marqué, le sceau 하나 est gagné', async () => {
+  const { ctx, page } = await ouvrir('iPhone 13', '#/jeu/k8');
+  await taper(page, await page.locator('[data-solution]').getAttribute('data-solution'));
+  await page.getByText('Trouvé').waitFor();
+  assert.match(await page.locator('#message').innerText(), /Nouveau sceau : Premier mot/);
+  await page.goto(serveur.url + '#/');
+  assert.match(await page.locator('.jour').innerText(), /1\s*\/\s*5/);
+  assert.equal(await page.locator('.semaine i.fait').count(), 1);
+  assert.match(await page.getByRole('button', { name: /^Mes sceaux/ }).innerText(), /1/);
+  await ctx.close();
+});
+
+test('mes sceaux : 15 sceaux, les gagnés en rouge, le prochain sceau avec sa barre', async () => {
+  const { ctx, page, erreurs } = await ouvrirAvec('iPhone SE', { niveaux: { k8: ['naranhi'] }, serie: { jours: 2, dernier: '2026-11-30' }, sceaux: { 'premier-mot': '2026-11-30' } }, '#/sceaux');
+  assert.equal(await page.locator('.sc').count(), 15);
+  assert.equal(await page.locator('.sc.gagne').count(), 1);
+  assert.match(await page.locator('.sc.gagne').innerText(), /하나[\s\S]*Premier mot/);
+  assert.match(await page.locator('.prochain').innerText(), /Prochain sceau : 3 jours[\s\S]*2 sur 3/);
+  assert.match(await page.locator('.haut').innerText(), /1 \/ 15/);
+  const { large, ecran } = await page.evaluate(() => ({ large: document.documentElement.scrollWidth, ecran: innerWidth }));
+  assert.ok(large <= ecran);
+  assert.deepEqual(erreurs, []);
   await ctx.close();
 });
 
@@ -78,7 +191,7 @@ test('partie : 4 images, trouver le mot, voir l\'explication, progression gardé
   await page.getByRole('button', { name: /Mot suivant/ }).waitFor();
   await page.goto(serveur.url + '#/');
   await page.reload();
-  assert.match(await page.locator('.stats').innerText(), /1\s*mot/);
+  assert.match(await page.locator('.etape', { hasText: 'Les mots' }).innerText(), /1 \/ 7 mots/);
   assert.deepEqual(erreurs, []);
   await ctx.close();
 });
@@ -142,15 +255,15 @@ test('panne volontaire : données abîmées → l\'appli démarre quand même', 
   const { ctx, page, erreurs } = await ouvrir();
   await page.evaluate(() => localStorage.setItem('seogi-quest', '{abîmé'));
   await page.reload();
-  await page.getByRole('button', { name: 'Reprendre' }).waitFor();
+  await page.getByRole('button', { name: /^Continuer/ }).waitFor();
   assert.deepEqual(erreurs, []);
   await ctx.close();
 });
 
 test('panne volontaire : une zone qui plante ne casse que cette zone', async () => {
   const { ctx, page } = await ouvrir('iPhone 13', '?panne=stats#/');
-  await page.getByText(/Tes chiffres n'a pas pu s'afficher|Tes chiffres n’ont pas pu/).waitFor();
-  await page.getByRole('button', { name: 'Reprendre' }).waitFor(); // le reste marche
+  await page.getByText(/L'entraînement du jour n'a pas pu s'afficher/).waitFor();
+  await page.getByRole('button', { name: /^Continuer/ }).waitFor(); // le reste marche
   await ctx.close();
 });
 
@@ -170,7 +283,7 @@ for (const tel of Object.keys(TELEPHONES)) {
 }
 
 test('iPhone SE : les mots les plus longs (JEBIPOUM MOK TCHIGUI) tiennent dans l\'écran', async () => {
-  const { ctx, page } = await ouvrir('iPhone SE', '#/jeu/d3');
+  const { ctx, page } = await ouvrirAvec('iPhone SE', { examens: { d2: { bonnes: 10, total: 10 } } }, '#/jeu/d3'); // 3e dan ouvert
   while ((await page.locator('[data-solution]').getAttribute('data-solution')) !== 'JEBIPOUM MOK TCHIGUI')
     await page.getByRole('button', { name: /Passer/ }).click();
   const bas = await page.locator('.outils').boundingBox();
@@ -194,17 +307,29 @@ test('sécurité : CSP stricte, un code injecté ne s\'exécute pas, aucune viol
   // Jeu normal : aucune autre violation (styles, images)
   await page.evaluate(() => { window.__violations = 0; });
   await page.getByRole('button', { name: /Indice/ }).click();
-  await page.goto(serveur.url + '#/niveaux');
-  await page.locator('.niveau').first().waitFor();
+  await page.goto(serveur.url + '#/parcours');
+  await page.locator('.pas').first().waitFor();
   assert.equal(await page.evaluate(() => window.__violations ?? 0), 0);
   assert.deepEqual(erreurs, []);
   await ctx.close();
 });
 
-test('examen : choisir un niveau, répondre aux questions, voir sa note', async () => {
+test('attaque : des adresses piégées (#/grade/…, #/parcours/…) n\'exécutent rien et ramènent à un écran normal', async () => {
   const { ctx, page, erreurs } = await ouvrir('iPhone 13');
-  await page.getByRole('button', { name: 'Examen' }).click();
-  await page.getByRole('button', { name: '8e keup' }).click();
+  let alerte = false; page.on('dialog', d => { alerte = true; d.dismiss(); });
+  for (const piege of ['#/grade/__proto__', '#/grade/constructor', '#/grade/%3Cimg%20src%3Dx%20onerror%3Dalert(1)%3E', '#/parcours/%3Cscript%3Ealert(1)%3C%2Fscript%3E', '#/examen/toString', '#/poomsae/__proto__']) {
+    await page.goto(serveur.url + piege);
+    await page.locator('h1, .haut').first().waitFor();
+    assert.equal(await page.locator('img[src="x"], script:not([src])').count(), 0, piege);
+  }
+  assert.equal(alerte, false);
+  assert.deepEqual(erreurs, []);
+  await ctx.close();
+});
+
+test('examen : depuis le grade, répondre aux questions, voir sa note', async () => {
+  const { ctx, page, erreurs } = await ouvrir('iPhone 13', '#/grade/k8');
+  await page.locator('.etape', { hasText: "L'examen" }).click();
   for (let i = 0; i < 7; i++) {
     await page.locator('.qcm .illus').waitFor();
     assert.equal(await page.locator('.choix').count(), 4);
@@ -239,8 +364,7 @@ test('vocabulaire : compter en coréen, 10 bonnes réponses = réussi', async ()
 test('poomsae dans l\'ordre : Taegueug Il Jang en entier, une erreur comptée', async () => {
   const { POOMSAE } = await import('../../js/donnees/poomsae.js');
   const { ctx, page, erreurs } = await ouvrir('iPhone SE');
-  await page.getByRole('button', { name: 'Poomsae' }).click();
-  await page.getByRole('button', { name: /Taegueug Il Jang/ }).click();
+  await page.locator('.etape', { hasText: "L'ordre du poomsae" }).click();
   const suite = POOMSAE[0].mouvements;
   // une erreur exprès au 1er mouvement
   for (const b of await page.locator('.choix-ordre').all()) if ((await b.innerText()) !== suite[0]) { await b.click(); break; }
@@ -251,9 +375,9 @@ test('poomsae dans l\'ordre : Taegueug Il Jang en entier, une erreur comptée', 
   await ctx.close();
 });
 
-test('progression : l\'accueil dit combien de mots il reste avant la ceinture', async () => {
+test('progression : l\'épreuve des mots dit combien de mots sont trouvés', async () => {
   const { ctx, page } = await ouvrir('iPhone 13');
-  assert.equal(await page.locator('.objectif').innerText(), 'Encore 7 mots pour la ceinture jaune');
+  assert.match(await page.locator('.etape', { hasText: 'Les mots' }).innerText(), /0 \/ 7 mots/);
   await ctx.close();
 });
 
@@ -296,6 +420,8 @@ test('hors ligne : après une 1re visite, l\'appli s\'ouvre sans internet', asyn
   await ctx.setOffline(true);
   await page.reload();
   await page.getByRole('heading', { name: /Seogi Quest/ }).waitFor();
+  await page.evaluate(() => localStorage.setItem('seogi-quest', JSON.stringify({ examens: { k8: { bonnes: 7, total: 7 } } }))); // 7e keup ouvert
+  await page.reload();
   await page.goto(serveur.url + '#/jeu/k7');
   await page.waitForFunction(() => { const i = [...document.querySelectorAll('.images img')]; return i.length === 4 && i.every(x => x.complete && x.naturalWidth > 0); });
   await ctx.close();

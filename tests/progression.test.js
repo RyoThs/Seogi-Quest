@@ -60,3 +60,33 @@ test('reparerEtat ignore les clés piégées (__proto__, constructor, prototype)
   assert.equal(e.revision.boite, undefined);
   assert.deepEqual(e.niveaux.k8, ['ap kubi'], 'la vraie progression doit être gardée');
 });
+
+test('v0.5 : un état vide contient examens, poomsae, jours, jour, objectifs, sues et sceaux', () => {
+  const e = etatVide();
+  assert.deepEqual(e.examens, {}); assert.deepEqual(e.poomsae, {}); assert.deepEqual(e.jours, []);
+  assert.deepEqual(e.jour, { date: null, fait: 0 }); assert.equal(e.objectifs, 0); assert.equal(e.sues, 0); assert.deepEqual(e.sceaux, {});
+});
+
+test('v0.5 : reparerEtat garde les bonnes données et jette les données abîmées', () => {
+  const bon = reparerEtat({ examens: { k8: { bonnes: 9, total: 10 } }, poomsae: { k8: 2 }, jours: ['2026-11-29', 'x', 3], jour: { date: '2026-11-30', fait: 3 }, objectifs: 4, sues: 7, sceaux: { 'premier-mot': '2026-11-29' } });
+  assert.deepEqual(bon.examens, { k8: { bonnes: 9, total: 10 } });
+  assert.deepEqual(bon.poomsae, { k8: 2 });
+  assert.deepEqual(bon.jours, ['2026-11-29']);
+  assert.deepEqual(bon.jour, { date: '2026-11-30', fait: 3 });
+  assert.equal(bon.objectifs, 4); assert.equal(bon.sues, 7);
+  assert.deepEqual(bon.sceaux, { 'premier-mot': '2026-11-29' });
+  const abime = reparerEtat({ examens: 'abc', poomsae: { k8: 'x' }, jours: {}, jour: 5, objectifs: -2, sues: 'z', sceaux: [] });
+  assert.deepEqual(abime.examens, {}); assert.deepEqual(abime.poomsae, {}); assert.deepEqual(abime.jours, []);
+  assert.deepEqual(abime.jour, { date: null, fait: 0 }); assert.equal(abime.objectifs, 0); assert.equal(abime.sues, 0); assert.deepEqual(abime.sceaux, {});
+  assert.deepEqual(reparerEtat({ examens: { k8: { bonnes: 12, total: 10 } } }).examens, {});
+});
+
+test('attaque v0.5 : une sauvegarde piégée avec __proto__ dans examens, poomsae ou sceaux ne touche pas aux objets', () => {
+  const brut = JSON.parse('{"examens":{"__proto__":{"bonnes":9,"total":10}},"poomsae":{"__proto__":1,"constructor":2},"sceaux":{"__proto__":"2026-11-30"}}');
+  const e = reparerEtat(brut);
+  assert.equal(Object.getPrototypeOf(e.examens), Object.prototype);
+  assert.deepEqual(Object.keys(e.examens), []);
+  assert.deepEqual(Object.keys(e.poomsae), []);
+  assert.equal(Object.getPrototypeOf(e.sceaux), Object.prototype);
+  assert.deepEqual(Object.keys(e.sceaux), []);
+});

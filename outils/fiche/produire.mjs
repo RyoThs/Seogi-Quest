@@ -6,9 +6,10 @@ import { MOTS } from '../../js/donnees/mots.js';
 import { ficheProfesseur } from './fiche-professeur.js';
 import { POOMSAE } from '../../js/donnees/poomsae.js';
 import { VOCABULAIRE } from '../../js/donnees/vocabulaire.js';
+import { SCEAUX } from '../../js/logique/sceaux.js';
 
 const dossier = process.argv[2] ?? '.';
-const md = ficheProfesseur(NIVEAUX, MOTS, POOMSAE, VOCABULAIRE);
+const md = ficheProfesseur(NIVEAUX, MOTS, POOMSAE, VOCABULAIRE, SCEAUX);
 writeFileSync(`${dossier}/Fiche professeur Seogi Quest.md`, md);
 
 // PDF : petit rendu HTML imprimé par Chromium
