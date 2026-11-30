@@ -1,8 +1,8 @@
 // Service worker : garde l'appli dans le téléphone pour jouer sans internet.
 // À chaque nouvelle version : changer VERSION et ajouter les nouveaux fichiers à FICHIERS.
-const VERSION = 'seogi-quest-v0.5.0';
+const VERSION = 'seogi-quest-v0.5.1';
 const FICHIERS = [
-  './', './index.html', './manifest.webmanifest', './css/style.css?v=0.5.0', './js/app.js?v=0.5.0',
+  './', './index.html', './manifest.webmanifest', './css/style.css?v=0.5.1', './js/app.js?v=0.5.1',
   './js/stockage.js', './js/donnees/niveaux.js', './js/donnees/mots.js',
   './js/logique/partie.js', './js/logique/progression.js', './js/logique/revision.js',
   './js/dessin/poses.js', './js/dessin/personnage.js', './js/dessin/vues.js',
@@ -23,7 +23,9 @@ async function installer() {
 }
 self.addEventListener('install', e => { e.waitUntil(installer().then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => {
-  e.waitUntil(caches.keys().then(cles => Promise.all(cles.filter(k => k !== VERSION).map(k => caches.delete(k)))).then(() => self.clients.claim()));
+  // Le site ryoths.github.io héberge plusieurs applis (LISTO, Fluxe…) : on n'efface que nos anciennes versions.
+  const ancienne = k => k.startsWith('seogi-quest-') && k !== VERSION;
+  e.waitUntil(caches.keys().then(cles => Promise.all(cles.filter(ancienne).map(k => caches.delete(k)))).then(() => self.clients.claim()));
 });
 self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET') return;
