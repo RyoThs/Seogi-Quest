@@ -243,11 +243,67 @@ test('révision : carte image puis réponse, Je savais / À revoir', async () =>
   await taper(page, await page.locator('[data-solution]').getAttribute('data-solution'));
   await page.getByText('Trouvé').waitFor();
   await page.goto(serveur.url + '#/revision');
+  await page.getByRole('button', { name: /^Cartes/ }).click(); // « Réviser » propose maintenant Cartes ou Relier
   await page.locator('.carte .illus img, .carte .illus svg').first().waitFor();
   await page.getByRole('button', { name: 'Voir la réponse' }).click();
   await page.locator('.mot-trouve').waitFor();
   await page.getByRole('button', { name: 'Je savais' }).click();
   await page.getByText(/Révision terminée/).waitFor();
+  await ctx.close();
+});
+
+test('réviser : un menu propose Cartes et Relier', async () => {
+  const mots = await MOTS_K8();
+  const { ctx, page, erreurs } = await ouvrirAvec('iPhone 13', { niveaux: { k8: mots.map(m => m.id) } }, '#/');
+  await page.getByRole('button', { name: /^Réviser/ }).click();
+  await page.getByRole('button', { name: /^Cartes/ }).waitFor();
+  await page.getByRole('button', { name: /^Relier/ }).click();
+  assert.equal(await page.locator('.r-mot').count(), 5);
+  assert.deepEqual(erreurs, []);
+  await ctx.close();
+});
+
+test('relier : partie complète sur iPhone SE, une erreur montrée puis effacée, note et rappel, rejouer', async () => {
+  const mots = await MOTS_K8();
+  const d = new Date(), auj = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  const { ctx, page, erreurs } = await ouvrirAvec('iPhone SE', { niveaux: { k8: mots.map(m => m.id) } }, '#/relier');
+  assert.equal(await page.locator('.r-mot').count(), 5);
+  assert.equal(await page.locator('.r-image').count(), 5);
+  for (const alt of await page.locator('.r-image img').evaluateAll(l => l.map(i => i.alt))) assert.match(alt, /^Image \d sur 5$/, 'le texte de l\'image ne donne pas la réponse');
+  const { large, ecran } = await page.evaluate(() => ({ large: document.documentElement.scrollWidth, ecran: innerWidth }));
+  assert.ok(large <= ecran, 'rien ne dépasse sur le côté');
+  const bas = await page.locator('.r-image').last().boundingBox();
+  assert.ok(bas.y + bas.height <= page.viewportSize().height, `dernière image hors écran : ${bas.y + bas.height}`);
+  const idImage = async i => (await page.locator('.r-image img').nth(i).getAttribute('src')).match(/mots\/(.+)-\d\.jpg/)[1];
+  // une erreur exprès
+  const premier = await page.locator('.r-mot').first().getAttribute('data-id');
+  for (let i = 0; i < 5; i++) if ((await idImage(i)) !== premier) { await page.locator('.r-mot').first().click(); await page.locator('.r-image').nth(i).click(); break; }
+  await page.getByText('Pas celle-là, réessaie.').waitFor();
+  assert.equal(await page.locator('line.faux').count(), 1);
+  await page.locator('line.faux').waitFor({ state: 'detached' });
+  // toutes les bonnes paires
+  for (let k = 0; k < 5; k++) {
+    const id = await page.locator('.r-mot').nth(k).getAttribute('data-id');
+    await page.locator('.r-mot').nth(k).click();
+    for (let i = 0; i < 5; i++) if ((await idImage(i)) === id) { await page.locator('.r-image').nth(i).click(); break; }
+    if (k < 4) assert.equal(await page.locator('line.juste').count(), k + 1);
+  }
+  assert.match(await page.locator('.note').innerText(), /5 \/ 5[\s\S]*1 erreur/);
+  assert.equal(await page.locator('.recap .l').count(), 5);
+  await page.getByRole('button', { name: 'Rejouer avec 5 autres mots' }).click();
+  assert.equal(await page.locator('.r-mot').count(), 5);
+  assert.equal(await page.locator('line.juste').count(), 0);
+  await page.goto(serveur.url + '#/');
+  assert.match(await page.locator('.jour .anneau').innerText(), /5\s*\/\s*5/, 'les 5 bonnes paires comptent pour le jour');
+  assert.deepEqual(erreurs, []);
+  await ctx.close();
+});
+
+test('relier : avec moins de 3 mots trouvés, un message explique quoi faire', async () => {
+  const { ctx, page } = await ouvrirAvec('iPhone 13', { niveaux: { k8: ['naranhi', 'apseogi'] } }, '#/relier');
+  await page.getByText(/Trouve au moins 3 mots/).waitFor();
+  await page.goto(serveur.url + '#/revision');
+  assert.match(await page.getByRole('button', { name: /^Relier/ }).innerText(), /au moins 3 mots/);
   await ctx.close();
 });
 
