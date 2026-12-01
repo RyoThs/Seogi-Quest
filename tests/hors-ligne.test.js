@@ -34,3 +34,22 @@ test('bug : à la mise à jour, le service worker n\'efface que les anciennes ve
   assert.deepEqual(effaces.sort(), caches.filter(k => k.startsWith('seogi-quest-') && k !== version).sort());
   assert.ok(!effaces.some(k => k.startsWith('listo') || k.startsWith('fluxe') || k.startsWith('escadre')), `effacés : ${effaces}`);
 });
+
+test('bug : à l\'installation, le service worker télécharge chaque fichier à neuf (jamais depuis la mémoire courte du navigateur)', async () => {
+  const vm = await import('node:vm');
+  const demandes = [];
+  const ecouteurs = {};
+  const contexte = {
+    URL, // dans le téléphone, une adresse « ./ » se lit à partir de celle du service worker
+    Request: class extends Request { constructor(u, o) { super(new URL(u, 'https://ryoths.github.io/Seogi-Quest/sw.js'), o); } },
+    self: { addEventListener: (nom, f) => { ecouteurs[nom] = f; }, clients: { claim: async () => {} }, skipWaiting: async () => {} },
+    caches: { open: async () => ({ addAll: async l => { demandes.push(...l); } }) },
+    fetch: async r => { demandes.push(r); return { json: async () => ['images/mots/naranhi-1.jpg'] }; },
+  };
+  vm.runInNewContext(readFileSync('sw.js', 'utf8'), contexte);
+  let attente;
+  ecouteurs.install({ waitUntil: p => { attente = p; } });
+  await attente;
+  assert.ok(demandes.length > 40, `${demandes.length} demandes`);
+  for (const d of demandes) assert.equal(typeof d === 'string' ? 'texte (mémoire courte possible)' : d.cache, 'reload', String(d.url ?? d));
+});

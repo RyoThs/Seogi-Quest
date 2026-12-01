@@ -483,6 +483,31 @@ test('bug : installer Seogi Quest n\'efface pas la mémoire hors ligne des autre
   await ctx.close();
 });
 
+test('bug : une nouvelle version s\'installe en entier, même si le navigateur garde les fichiers 10 minutes (comme GitHub Pages)', async () => {
+  const fs = require('node:fs');
+  const pages = await demarrer({ cacheHttp: true });
+  const ctx = await navigateur.newContext({ ...TELEPHONES['iPhone 13'] });
+  try {
+  const page = await ctx.newPage();
+  await page.goto(pages.url);
+  await page.evaluate(() => navigator.serviceWorker.ready);
+  await page.reload();
+  // nouvelle version mise en ligne : index.html et un module sans numéro de version changent
+  pages.remplacer('sw.js', fs.readFileSync('sw.js', 'utf8').replace(/seogi-quest-v[\d.]+/, 'seogi-quest-v9.9.9'));
+  pages.remplacer('index.html', fs.readFileSync('index.html', 'utf8').replace('<head>', '<head><meta name="essai" content="nouvelle">'));
+  pages.remplacer('js/ui/icones.js', fs.readFileSync('js/ui/icones.js', 'utf8') + '\nexport const ESSAI_VERSION = "nouvelle";\n');
+  await page.reload();
+  for (let t = 0; (await page.evaluate(() => caches.keys())).join() !== 'seogi-quest-v9.9.9'; t++) { // nouvelle version installée et activée
+    assert.ok(t < 60, 'la nouvelle version ne s\'est pas installée en 30 s');
+    await page.waitForTimeout(500);
+  }
+  await page.reload();
+  assert.equal(await page.locator('meta[name="essai"]').count(), 1, 'la nouvelle page doit être en mémoire, pas l\'ancienne');
+  const icones = await page.evaluate(() => caches.open('seogi-quest-v9.9.9').then(c => c.match('./js/ui/icones.js')).then(r => r.text()));
+  assert.match(icones, /ESSAI_VERSION/, 'le module doit être le nouveau');
+  } finally { await ctx.close(); pages.fermer(); }
+});
+
 test('hors ligne : après une 1re visite, l\'appli s\'ouvre sans internet', async () => {
   const { ctx, page } = await ouvrir();
   await page.evaluate(() => navigator.serviceWorker.ready);
