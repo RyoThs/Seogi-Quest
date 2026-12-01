@@ -30,6 +30,7 @@ import { ecranOrdre } from './ui/poomsae.js';
 import { choisirVoix } from './logique/voix.js';
 
 const app = document.getElementById('app');
+const versionAppli = new URL(import.meta.url).searchParams.get('v') ?? ''; // le ?v= de index.html
 const boite = document.getElementById('message');
 const panne = new URLSearchParams(location.search).get('panne'); // pour les essais « panne volontaire »
 let memoire;
@@ -136,7 +137,7 @@ function afficher() {
   else if (ecran === 'vocabulaire' && !param) html = proteger('Le vocabulaire', () => ecranChoixVocabulaire());
   else if ((ecran === 'examen' || ecran === 'vocabulaire') && ouvrirQcm(ecran, param)) html = proteger('Le questionnaire', () => ecranQcm(ouvrirQcm(ecran, param)));
   else if (ecran === 'poomsae' && ouvrirOrdre(param)) html = proteger('Le poomsae', () => ecranOrdre(ordre.o, ordre.choix));
-  else if (ecran === 'apropos') html = proteger('La page À propos', () => ecranAPropos());
+  else if (ecran === 'apropos') html = proteger('La page À propos', () => ecranAPropos(versionAppli));
   else if (ecran === 'revision' && param === 'cartes') { if (!rev) ouvrirRevision(); html = proteger('La révision', () => ecranRevision(rev)); }
   else if (ecran === 'revision') html = proteger('Le menu Réviser', () => ecranChoixRevision({ cartes: cartesDuJour(etat.revision, idsTrouves(etat), aujourdhui()).length, trouves: idsTrouves(etat).length }));
   else if (ecran === 'relier') { if (relier === null) ouvrirRelier(); html = proteger('Le jeu Relier', () => ecranRelier(relier)); }
@@ -249,5 +250,12 @@ window.addEventListener('error', () => prevenir('Un souci est survenu, mais tu p
 afficher();
 
 if ('serviceWorker' in navigator) {
+  // Nouvelle version prête (le service worker prend la main) : on recharge une fois pour l'afficher tout de suite.
+  // Pas au tout premier lancement (il n'y avait pas encore de service worker).
+  const avaitUneVersion = !!navigator.serviceWorker.controller;
+  let recharge = false;
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    if (avaitUneVersion && !recharge) { recharge = true; location.reload(); }
+  });
   navigator.serviceWorker.register('sw.js').catch(() => { /* hors ligne indisponible : l'appli marche quand même */ });
 }
