@@ -7,9 +7,10 @@
   color-scheme: light;
 }
 * { box-sizing: border-box; }
+html { touch-action: manipulation; }
 html, body { margin: 0; background: var(--papier); color: var(--encre); font-family: var(--police); -webkit-text-size-adjust: 100%; }
 body { min-height: 100dvh; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
-button { font: inherit; color: inherit; cursor: pointer; }
+button { font: inherit; color: inherit; cursor: pointer; touch-action: manipulation; }
 #app { max-width: 480px; margin: 0 auto; padding: max(16px, env(safe-area-inset-top)) 16px max(16px, env(safe-area-inset-bottom)); }
 .chargement { color: var(--gris); text-align: center; margin-top: 40vh; }
 

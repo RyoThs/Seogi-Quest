@@ -28,7 +28,9 @@ import { poomsaeDuNiveau } from './donnees/poomsae.js';
 import { creerOrdre, choixOrdre, choisirOrdre, ordreFini } from './logique/poomsae.js';
 import { ecranOrdre } from './ui/poomsae.js';
 import { choisirVoix } from './logique/voix.js';
+import { bloquerZoom } from './zoom.js';
 
+bloquerZoom();
 const app = document.getElementById('app');
 const versionAppli = new URL(import.meta.url).searchParams.get('v') ?? ''; // le ?v= de index.html
 const boite = document.getElementById('message');
