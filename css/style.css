@@ -178,3 +178,39 @@ h1 { font-size: 30px; font-weight: 800; letter-spacing: -.6px; margin: 4px 0 0; 
 .prochaine { display: flex; align-items: center; gap: 12px; padding: 14px 16px; margin-top: 12px; text-align: left; }
 .prochaine .ceinture { width: 40px; height: 12px; border-radius: 3px; flex: none; box-shadow: inset 0 0 0 1px rgba(0,0,0,.14); }
 .prochaine small { display: block; color: var(--gris); font-size: 13px; }
+
+/* ----- v0.6 : menu Réviser et jeu Relier ----- */
+.choix-rev { display: flex; align-items: center; gap: 14px; width: 100%; border: 0; text-align: left; padding: 14px 16px; margin-top: 12px; color: var(--encre); }
+.choix-rev .ico { width: 54px; height: 54px; flex: none; border-radius: 14px; background: var(--ligne); display: grid; place-items: center; }
+.choix-rev b { display: block; font-size: 16px; }
+.choix-rev small { display: block; color: var(--gris); font-size: 13px; margin-top: 2px; }
+.relier { display: grid; grid-template-columns: 1fr 52px 96px; grid-auto-rows: 86px; align-items: center; }
+.r-mot, .r-image { border: 0; background: none; padding: 0; display: flex; align-items: center; color: var(--encre); }
+.r-mot { grid-column: 1; }
+.r-mot .etiq { flex: 1; min-height: 50px; display: flex; align-items: center; justify-content: center; text-align: center; background: var(--carte); border-radius: 12px; box-shadow: var(--ombre-petite); font-weight: 700; font-size: 13px; line-height: 1.15; padding: 4px 8px; }
+.r-image { grid-column: 3; }
+.r-image .vign { width: 84px; height: 76px; border-radius: 13px; overflow: hidden; background: #ebe6dc; box-shadow: var(--ombre-petite); }
+.r-image .vign img, .r-image .vign svg { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 15%; }
+.pt { width: 12px; height: 12px; border-radius: 50%; background: #c9c1b2; flex: none; }
+.r-mot .pt { margin-left: -6px; position: relative; left: 6px; }
+.r-image .pt { margin-right: -6px; position: relative; right: 6px; z-index: 1; }
+.r-mot.choisi .etiq { box-shadow: inset 0 0 0 2px var(--encre), var(--ombre-petite); }
+.r-image.choisi .vign { box-shadow: 0 0 0 3px var(--encre); }
+.choisi .pt { background: var(--encre); }
+.r-mot.ok .etiq { color: var(--vert); box-shadow: inset 0 0 0 2px var(--vert); }
+.r-image.ok .vign { box-shadow: 0 0 0 3px var(--vert); }
+.ok .pt { background: var(--vert); }
+.r-mot.faux .etiq { color: var(--rouge); box-shadow: inset 0 0 0 2px var(--rouge); }
+.r-image.faux .vign { box-shadow: 0 0 0 3px var(--rouge); }
+.faux .pt { background: var(--rouge); }
+.traits { grid-column: 2; width: 100%; height: 100%; overflow: visible; }
+.traits line { stroke-width: 3; stroke-linecap: round; }
+.traits .juste { stroke: var(--vert); }
+.traits .faux { stroke: var(--rouge); stroke-dasharray: 6 6; }
+.recap { padding: 4px 16px; margin-top: 12px; }
+.recap .l { display: flex; align-items: center; gap: 12px; padding: 8px 0; border-top: 1px solid var(--ligne); }
+.recap .l:first-child { border-top: 0; }
+.recap .illus { width: 44px; height: 44px; border-radius: 10px; overflow: hidden; flex: none; }
+.recap .illus img { object-fit: cover; object-position: center 15%; }
+.recap b { display: block; font-size: 14px; }
+.recap small { display: block; color: var(--gris); font-size: 12px; }

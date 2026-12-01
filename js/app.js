@@ -1,6 +1,6 @@
 // Seogi Quest : chef d'orchestre (écrans, actions, enregistrement).
 import { NIVEAUX } from './donnees/niveaux.js';
-import { MOTS } from './donnees/mots.js';
+import { MOTS, motParId } from './donnees/mots.js';
 import { creerPartie, poserLettre, effacer, estComplet, estJuste, donnerIndice, apresErreur } from './logique/partie.js';
 import { motsDuNiveau, marquerTrouve, majSerie } from './logique/progression.js';
 import { estOuvert, examenReussi, noterExamen, noterPoomsae } from './logique/parcours.js';
@@ -15,6 +15,8 @@ import { ecranGrade, ecranCeintureGagnee } from './ui/grade.js';
 import { ecranSceaux } from './ui/sceaux.js';
 import { ecranJeu } from './ui/jeu.js';
 import { ecranRevision } from './ui/revision.js';
+import { ecranChoixRevision, ecranRelier } from './ui/relier.js';
+import { creerRelier, choisirMot, choisirImage, apresErreurRelier } from './logique/relier.js';
 import { ecranAPropos } from './ui/apropos.js';
 import { creerQcm, choisir, suivante, qcmFini, resultat, examenDuNiveau, reserveExamen } from './logique/qcm.js';
 import { categorieParId } from './donnees/vocabulaire.js';
@@ -34,7 +36,7 @@ let memoire;
 try { memoire = window.localStorage; } catch { memoire = { getItem: () => null, setItem: () => { throw new Error('indisponible'); } }; }
 const stockage = creerStockage(memoire);
 let etat = stockage.lire();
-let session = null, rev = null, qcm = null, ordre = null, fete = null;
+let session = null, rev = null, qcm = null, ordre = null, fete = null, relier = null, relierAvant = [];
 
 const aujourdhui = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
 
@@ -96,6 +98,21 @@ function ouvrirOrdre(id) {
   return true;
 }
 
+// Jeu « Relier » : 5 mots trouvés ; en rejouant, on prend d'abord des mots pas encore joués.
+function ouvrirRelier() {
+  relier = creerRelier(idsTrouves(etat).map(motParId).filter(Boolean), { eviter: relierAvant });
+  relierAvant = relier ? relier.gauche.map(m => m.id) : [];
+}
+
+// Après un choix dans Relier : une bonne paire compte pour le jour ; une erreur s'efface après 0,9 s.
+function apresChoixRelier(faitesAvant) {
+  if (relier.faites.length > faitesAvant) sauver(exercice(etat));
+  afficher();
+  if (!relier.rate) return;
+  const rate = relier.rate;
+  setTimeout(() => { if (relier?.rate === rate) { relier = apresErreurRelier(relier); afficher(); } }, 900);
+}
+
 function ouvrirRevision() {
   const ids = idsTrouves(etat);
   rev = { file: cartesDuJour(etat.revision, ids, aujourdhui()), total: ids.length, verso: false, sues: 0, aRevoir: 0, remis: new Set() };
@@ -119,7 +136,9 @@ function afficher() {
   else if ((ecran === 'examen' || ecran === 'vocabulaire') && ouvrirQcm(ecran, param)) html = proteger('Le questionnaire', () => ecranQcm(ouvrirQcm(ecran, param)));
   else if (ecran === 'poomsae' && ouvrirOrdre(param)) html = proteger('Le poomsae', () => ecranOrdre(ordre.o, ordre.choix));
   else if (ecran === 'apropos') html = proteger('La page À propos', () => ecranAPropos());
-  else if (ecran === 'revision') { if (!rev) ouvrirRevision(); html = proteger('La révision', () => ecranRevision(rev)); }
+  else if (ecran === 'revision' && param === 'cartes') { if (!rev) ouvrirRevision(); html = proteger('La révision', () => ecranRevision(rev)); }
+  else if (ecran === 'revision') html = proteger('Le menu Réviser', () => ecranChoixRevision({ cartes: cartesDuJour(etat.revision, idsTrouves(etat), aujourdhui()).length, trouves: idsTrouves(etat).length }));
+  else if (ecran === 'relier') { if (relier === null) ouvrirRelier(); html = proteger('Le jeu Relier', () => ecranRelier(relier)); }
   else html = accueil();
   app.innerHTML = html;
 }
@@ -137,7 +156,7 @@ function finirQcm() {
 }
 
 const actions = {
-  aller: el => { if (el.dataset.vers === '#/revision') rev = null; fete = null; if (el.dataset.vers.startsWith('#/examen/') && qcm && qcmFini(qcm.q)) qcm = null; if (location.hash !== el.dataset.vers) history.pushState(null, '', el.dataset.vers); afficher(); },
+  aller: el => { if (el.dataset.vers === '#/revision/cartes') rev = null; if (el.dataset.vers === '#/relier') relier = null; fete = null; if (el.dataset.vers.startsWith('#/examen/') && qcm && qcmFini(qcm.q)) qcm = null; if (location.hash !== el.dataset.vers) history.pushState(null, '', el.dataset.vers); afficher(); },
   reessayer: () => afficher(),
   lettre: el => {
     if (session.statut === 'faux') return;
@@ -181,6 +200,9 @@ const actions = {
     synthe.cancel(); synthe.speak(phrase);
   },
   voir: () => { rev.verso = true; afficher(); },
+  rmot: el => { const n = relier.faites.length; relier = choisirMot(relier, el.dataset.id); apresChoixRelier(n); },
+  rimage: el => { const n = relier.faites.length; relier = choisirImage(relier, relier.droite[Number(el.dataset.i)]); apresChoixRelier(n); },
+  rejouer: () => { relier = null; afficher(); window.scrollTo(0, 0); },
   jesavais: () => noter(true),
   arevoir: () => noter(false),
 };
