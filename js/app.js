@@ -16,7 +16,7 @@ import { ecranSceaux } from './ui/sceaux.js';
 import { ecranJeu } from './ui/jeu.js';
 import { ecranRevision } from './ui/revision.js';
 import { ecranChoixRevision, ecranRelier } from './ui/relier.js';
-import { creerRelier, choisirMot, choisirImage, apresErreurRelier } from './logique/relier.js';
+import { creerRelier, choisirMot, choisirImage, apresErreurRelier, motsPourRelier } from './logique/relier.js';
 import { ecranAPropos } from './ui/apropos.js';
 import { creerQcm, choisir, suivante, qcmFini, resultat, examenDuNiveau, reserveExamen } from './logique/qcm.js';
 import { categorieParId } from './donnees/vocabulaire.js';
@@ -98,9 +98,10 @@ function ouvrirOrdre(id) {
   return true;
 }
 
-// Jeu « Relier » : 5 mots trouvés ; en rejouant, on prend d'abord des mots pas encore joués.
+// Jeu « Relier » : les mots trouvés (complétés par ceux des grades ouverts) ; en rejouant, d'abord des mots pas encore joués.
 function ouvrirRelier() {
-  relier = creerRelier(idsTrouves(etat).map(motParId).filter(Boolean), { eviter: relierAvant });
+  const trouves = idsTrouves(etat).map(motParId).filter(Boolean);
+  relier = creerRelier(motsPourRelier(trouves, MOTS.filter(m => estOuvert(etat, m.niveau))), { eviter: relierAvant });
   relierAvant = relier ? relier.gauche.map(m => m.id) : [];
 }
 

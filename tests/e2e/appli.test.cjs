@@ -299,12 +299,18 @@ test('relier : partie complète sur iPhone SE, une erreur montrée puis effacée
   await ctx.close();
 });
 
-test('relier : avec moins de 3 mots trouvés, un message explique quoi faire', async () => {
-  const { ctx, page } = await ouvrirAvec('iPhone 13', { niveaux: { k8: ['naranhi', 'apseogi'] } }, '#/relier');
-  await page.getByText(/Trouve au moins 3 mots/).waitFor();
-  await page.goto(serveur.url + '#/revision');
-  assert.match(await page.getByRole('button', { name: /^Relier/ }).innerText(), /au moins 3 mots/);
+test('relier : avec 0 ou 2 mots trouvés, le jeu se joue quand même (complété par les mots du grade)', async () => {
+  const { ctx, page, erreurs } = await ouvrirAvec('iPhone 13', { niveaux: { k8: ['naranhi', 'apseogi'] } }, '#/relier');
+  assert.equal(await page.locator('.r-mot').count(), 5);
+  const ids = await page.locator('.r-mot').evaluateAll(l => l.map(b => b.dataset.id));
+  assert.ok(ids.includes('naranhi') && ids.includes('apseogi'), 'les mots trouvés sont dans la partie');
   await ctx.close();
+  const vide = await ouvrir('iPhone 13', '#/revision');
+  await vide.page.getByRole('button', { name: /^Relier/ }).click();
+  assert.equal(await vide.page.locator('.r-mot').count(), 5, 'sans aucun mot trouvé : 5 mots du 8e keup');
+  assert.equal(await vide.page.locator('.r-image img').count(), 5);
+  assert.deepEqual([...erreurs, ...vide.erreurs], []);
+  await vide.ctx.close();
 });
 
 test('panne volontaire : données abîmées → l\'appli démarre quand même', async () => {
