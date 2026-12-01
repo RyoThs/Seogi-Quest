@@ -1,8 +1,8 @@
 // Service worker : garde l'appli dans le téléphone pour jouer sans internet.
 // À chaque nouvelle version : changer VERSION et ajouter les nouveaux fichiers à FICHIERS.
-const VERSION = 'seogi-quest-v0.6.2';
+const VERSION = 'seogi-quest-v0.6.3';
 const FICHIERS = [
-  './', './index.html', './manifest.webmanifest', './css/style.css?v=0.6.2', './js/app.js?v=0.6.2',
+  './', './index.html', './manifest.webmanifest', './css/style.css?v=0.6.3', './js/app.js?v=0.6.3',
   './js/stockage.js', './js/donnees/niveaux.js', './js/donnees/mots.js',
   './js/logique/partie.js', './js/logique/progression.js', './js/logique/revision.js',
   './js/dessin/poses.js', './js/dessin/personnage.js', './js/dessin/vues.js',

@@ -503,7 +503,8 @@ test('bug : une nouvelle version s\'installe en entier, même si le navigateur g
   pages.remplacer('index.html', fs.readFileSync('index.html', 'utf8').replace('<head>', '<head><meta name="essai" content="nouvelle">'));
   pages.remplacer('js/ui/icones.js', fs.readFileSync('js/ui/icones.js', 'utf8') + '\nexport const ESSAI_VERSION = "nouvelle";\n');
   await page.reload();
-  for (let t = 0; (await page.evaluate(() => caches.keys())).join() !== 'seogi-quest-v9.9.9'; t++) { // nouvelle version installée et activée
+  const cles = () => page.evaluate(() => caches.keys()).catch(() => []); // la page peut se recharger toute seule pendant l'attente
+  for (let t = 0; (await cles()).join() !== 'seogi-quest-v9.9.9'; t++) { // nouvelle version installée et activée
     assert.ok(t < 60, 'la nouvelle version ne s\'est pas installée en 30 s');
     await page.waitForTimeout(500);
   }
@@ -512,6 +513,31 @@ test('bug : une nouvelle version s\'installe en entier, même si le navigateur g
   const icones = await page.evaluate(() => caches.open('seogi-quest-v9.9.9').then(c => c.match('./js/ui/icones.js')).then(r => r.text()));
   assert.match(icones, /ESSAI_VERSION/, 'le module doit être le nouveau');
   } finally { await ctx.close(); pages.fermer(); }
+});
+
+test('mise à jour : la nouvelle version s\'affiche dès la 1re ouverture (l\'appli se recharge toute seule)', async () => {
+  const fs = require('node:fs');
+  const pages = await demarrer({ cacheHttp: true });
+  const ctx = await navigateur.newContext({ ...TELEPHONES['iPhone 13'] });
+  try {
+    const page = await ctx.newPage();
+    await page.goto(pages.url);
+    await page.evaluate(() => navigator.serviceWorker.ready);
+    await page.reload();
+    pages.remplacer('sw.js', fs.readFileSync('sw.js', 'utf8').replace(/seogi-quest-v[\d.]+/, 'seogi-quest-v9.9.9'));
+    pages.remplacer('index.html', fs.readFileSync('index.html', 'utf8').replace('<head>', '<head><meta name="essai" content="nouvelle">'));
+    await page.reload(); // le joueur ouvre l'appli une seule fois
+    await page.locator('meta[name="essai"]').waitFor({ state: 'attached', timeout: 30000 });
+    await page.getByRole('heading', { name: /Seogi Quest/ }).waitFor();
+  } finally { await ctx.close(); pages.fermer(); }
+});
+
+test('à propos : le numéro de version est affiché (le même que celui du service worker)', async () => {
+  const fs = require('node:fs');
+  const v = fs.readFileSync('sw.js', 'utf8').match(/seogi-quest-v([\d.]+)/)[1];
+  const { ctx, page } = await ouvrir('iPhone 13', '#/apropos');
+  await page.getByText(`Version ${v}`).waitFor();
+  await ctx.close();
 });
 
 test('hors ligne : après une 1re visite, l\'appli s\'ouvre sans internet', async () => {
