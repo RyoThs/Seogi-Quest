@@ -540,6 +540,22 @@ test('à propos : le numéro de version est affiché (le même que celui du serv
   await ctx.close();
 });
 
+test('zoom bloqué : pincement et deux doigts annulés, un doigt fait toujours défiler', async () => {
+  const { ctx, page, erreurs } = await ouvrir('iPhone 13', '#/parcours');
+  const r = await page.evaluate(() => {
+    const pince = new Event('gesturestart', { cancelable: true });
+    document.dispatchEvent(pince);
+    const toucher = n => { const e = new Event('touchmove', { cancelable: true }); Object.defineProperty(e, 'touches', { value: Array(n).fill({}) }); document.dispatchEvent(e); return e.defaultPrevented; };
+    return { pince: pince.defaultPrevented, deux: toucher(2), un: toucher(1) };
+  });
+  assert.deepEqual(r, { pince: true, deux: true, un: false });
+  assert.match(await page.locator('meta[name="viewport"]').getAttribute('content'), /user-scalable=no/);
+  await page.mouse.wheel(0, 400);
+  await page.waitForFunction(() => scrollY > 0);
+  assert.deepEqual(erreurs, []);
+  await ctx.close();
+});
+
 test('hors ligne : après une 1re visite, l\'appli s\'ouvre sans internet', async () => {
   const { ctx, page } = await ouvrir();
   await page.evaluate(() => navigator.serviceWorker.ready);
