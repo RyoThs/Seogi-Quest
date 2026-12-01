@@ -1,8 +1,8 @@
 // Service worker : garde l'appli dans le téléphone pour jouer sans internet.
 // À chaque nouvelle version : changer VERSION et ajouter les nouveaux fichiers à FICHIERS.
-const VERSION = 'seogi-quest-v0.6.0';
+const VERSION = 'seogi-quest-v0.6.1';
 const FICHIERS = [
-  './', './index.html', './manifest.webmanifest', './css/style.css?v=0.6.0', './js/app.js?v=0.6.0',
+  './', './index.html', './manifest.webmanifest', './css/style.css?v=0.6.1', './js/app.js?v=0.6.1',
   './js/stockage.js', './js/donnees/niveaux.js', './js/donnees/mots.js',
   './js/logique/partie.js', './js/logique/progression.js', './js/logique/revision.js',
   './js/dessin/poses.js', './js/dessin/personnage.js', './js/dessin/vues.js',
@@ -16,11 +16,14 @@ const FICHIERS = [
   './icones/icone-180.png', './icones/icone-192.png', './icones/icone-512.png', './icones/icone-512-masque.png',
 ];
 // Les photos du mannequin sont listées dans images/mots/liste.json (vérifié par un test).
+// « reload » : chaque fichier est téléchargé à neuf. Sinon le navigateur peut redonner un ancien
+// fichier gardé 10 minutes (GitHub Pages) et la nouvelle version serait un mélange d'ancien et de nouveau.
+const neuf = url => new Request(url, { cache: 'reload' });
 async function installer() {
   const c = await caches.open(VERSION);
-  await c.addAll(FICHIERS);
-  const liste = await (await fetch('./images/mots/liste.json')).json();
-  await c.addAll(liste.map(f => './' + f));
+  await c.addAll(FICHIERS.map(neuf));
+  const liste = await (await fetch(neuf('./images/mots/liste.json'))).json();
+  await c.addAll(liste.map(f => neuf('./' + f)));
 }
 self.addEventListener('install', e => { e.waitUntil(installer().then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => {
