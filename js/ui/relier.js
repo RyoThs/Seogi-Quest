@@ -11,12 +11,11 @@ const ICONE_CARTE = '<svg width="30" height="30" viewBox="0 0 24 24" fill="none"
 
 export function ecranChoixRevision({ cartes, trouves }) {
   const h = haut({ vers: '#/', texte: 'Accueil' }, 'Réviser');
-  if (!trouves) return h + `<p class="vide">Trouve d'abord des mots en jouant : ils arriveront ici pour que tu les révises au bon moment.</p>
-    <button class="btn" data-action="aller" data-vers="#/parcours">Voir mon parcours</button>`;
   const jeu = (vers, icone, titre, texte) => `<button class="carte choix-rev" data-action="aller" data-vers="${vers}"><span class="ico">${icone}</span><span><b>${titre}</b><small>${texte}</small></span></button>`;
-  return h + '<p class="intro">Deux façons de revoir les mots que tu as trouvés.</p>' +
-    jeu('#/revision/cartes', ICONE_CARTE, 'Cartes', `Une image, tu dis le mot · ${cartes ? `${cartes} carte${cartes > 1 ? 's' : ''} aujourd'hui` : "rien à revoir aujourd'hui"}`) +
-    jeu('#/relier', ICONE_RELIER, 'Relier', trouves >= MINIMUM_RELIER ? 'Relie chaque mot à son image' : `Trouve au moins ${MINIMUM_RELIER} mots pour jouer`);
+  const texteCartes = !trouves ? "Trouve d'abord des mots en jouant : ils arriveront ici" : `Une image, tu dis le mot · ${cartes ? `${cartes} carte${cartes > 1 ? 's' : ''} aujourd'hui` : "rien à revoir aujourd'hui"}`;
+  return h + '<p class="intro">Deux façons de revoir les mots du taekwondo.</p>' +
+    jeu('#/revision/cartes', ICONE_CARTE, 'Cartes', texteCartes) +
+    jeu('#/relier', ICONE_RELIER, 'Relier', 'Relie chaque mot à son image');
 }
 
 function fin(r) {

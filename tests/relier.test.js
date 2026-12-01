@@ -84,3 +84,19 @@ test('rejouer : les mots de la partie d\'avant ne reviennent que s\'il n\'y en a
   assert.ok(autres.every(id => r2.gauche.some(m => m.id === id)), 'les 2 mots pas encore joués sont pris');
   assert.equal(r2.gauche.length, 5);
 });
+
+test('mots pour Relier : les mots trouvés d\'abord, complétés par ceux du grade jusqu\'à 5', async () => {
+  const { motsPourRelier } = await import('../js/logique/relier.js');
+  const trouves = [M[0], M[1]];
+  const grade = M.slice(0, 7);
+  const l = motsPourRelier(trouves, grade);
+  assert.equal(l.length, 5);
+  assert.deepEqual(l.slice(0, 2).map(m => m.id), ['a', 'b']);
+  assert.equal(new Set(l.map(m => m.id)).size, 5, 'pas de doublon');
+});
+
+test('mots pour Relier : aucun mot trouvé → 5 mots du grade ; assez de mots trouvés → seulement eux', async () => {
+  const { motsPourRelier } = await import('../js/logique/relier.js');
+  assert.equal(motsPourRelier([], M.slice(0, 7)).length, 5);
+  assert.deepEqual(motsPourRelier(M, M.slice(0, 3)).map(m => m.id), M.map(m => m.id));
+});

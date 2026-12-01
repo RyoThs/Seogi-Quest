@@ -29,3 +29,10 @@ export const choisirMot = (r, id) => (bloque(r, id) ? r : evaluer({ ...r, mot: i
 export const choisirImage = (r, id) => (bloque(r, id) ? r : evaluer({ ...r, image: id }));
 export const apresErreurRelier = r => ({ ...r, rate: null, mot: null, image: null });
 export const relierFini = r => r.faites.length === r.gauche.length;
+
+// Mots proposés : tous les mots trouvés ; s'il y en a moins de 5, on complète avec ceux du grade
+// (un débutant découvre les mots en les reliant, l'écran n'est jamais vide).
+export function motsPourRelier(trouves, duGrade, nombre = 5) {
+  const ids = new Set(trouves.map(m => m.id));
+  return [...trouves, ...duGrade.filter(m => !ids.has(m.id))].slice(0, Math.max(nombre, trouves.length));
+}

@@ -1,6 +1,6 @@
 {
   "name": "seogi-quest",
-  "version": "0.6.1",
+  "version": "0.6.2",
   "private": true,
   "type": "module",
   "description": "Jeu 4 images 1 mot pour apprendre les positions et techniques du taekwondo",
