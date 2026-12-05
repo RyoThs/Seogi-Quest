@@ -2,24 +2,24 @@
  "naranhi": {
   "pose": {
    "UpperArm_L": [
-    30,
-    -25,
-    30
+    45,
+    -15,
+    36
    ],
    "ForeArm_L": [
-    0,
-    0,
-    29
+    53,
+    16,
+    7
    ],
    "UpperArm_R": [
-    -30,
-    25,
-    30
+    -45,
+    15,
+    36
    ],
    "ForeArm_R": [
-    0,
-    0,
-    29
+    -53,
+    -16,
+    7
    ],
    "Fingers_Proximal_R": [
     0,
@@ -59,39 +59,52 @@
    "Fingers_Proximal_L": 0.6,
    "Thumb_L": 0.85
   },
-  "erreur_cm": 4.1
+  "erreur_cm": 4.4,
+  "naturel_cm": 0,
+  "vue": 60,
+  "lever": 0
  },
  "moa": {
   "pose": {
    "Thigh_L": [
-    -74,
-    0,
-    -5
+    -2,
+    -8,
+    0
+   ],
+   "Foot_L": [
+    -4,
+    4,
+    6
    ],
    "Thigh_R": [
-    74,
-    0,
-    -5
+    2,
+    8,
+    0
+   ],
+   "Foot_R": [
+    4,
+    -4,
+    6
    ],
    "UpperArm_L": [
-    9,
-    -35,
+    8,
+    -37,
     0
    ],
    "ForeArm_L": [
-    50,
-    -10,
-    31
+    -14,
+    -32,
+    1
    ],
    "UpperArm_R": [
-    -9,
-    35,
+    -8,
+    37,
     0
    ],
    "ForeArm_R": [
-    -50,
-    10,
-    31
+    14,
+    32,
+    1
    ],
    "Fingers_Proximal_R": [
     0,
@@ -131,7 +144,10 @@
    "Fingers_Proximal_L": 0.6,
    "Thumb_L": 0.85
   },
-  "erreur_cm": 3
+  "erreur_cm": 2.5,
+  "naturel_cm": 0,
+  "vue": 60,
+  "lever": 0
  },
  "apseogi": {
   "pose": {
@@ -151,24 +167,24 @@
     -20
    ],
    "UpperArm_L": [
-    0,
-    -60,
-    -45
+    11,
+    -63,
+    -36
    ],
    "ForeArm_L": [
-    0,
-    65,
-    -30
+    -20,
+    69,
+    -15
    ],
    "UpperArm_R": [
-    0,
-    60,
-    -45
+    26,
+    35,
+    -65
    ],
    "ForeArm_R": [
-    0,
-    -65,
-    -30
+    16,
+    -62,
+    12
    ],
    "Fingers_Proximal_R": [
     0,
@@ -223,7 +239,10 @@
    "Fingers_Proximal_L": 0.6,
    "Thumb_L": 0.85
   },
-  "erreur_cm": 0
+  "erreur_cm": 0,
+  "naturel_cm": 3.8,
+  "vue": 60,
+  "lever": 0
  },
  "apkubi": {
   "pose": {
@@ -243,24 +262,24 @@
     -42
    ],
    "UpperArm_L": [
-    0,
-    -60,
-    -45
+    11,
+    -63,
+    -36
    ],
    "ForeArm_L": [
-    0,
-    65,
-    -30
+    -20,
+    69,
+    -15
    ],
    "UpperArm_R": [
-    0,
-    60,
-    -45
+    26,
+    35,
+    -65
    ],
    "ForeArm_R": [
-    0,
-    -65,
-    -30
+    16,
+    -62,
+    12
    ],
    "Fingers_Proximal_R": [
     0,
@@ -315,7 +334,10 @@
    "Fingers_Proximal_L": 0.6,
    "Thumb_L": 0.85
   },
-  "erreur_cm": 0
+  "erreur_cm": 0,
+  "naturel_cm": 3.8,
+  "vue": 60,
+  "lever": 0
  },
  "araemakki": {
   "pose": {
@@ -345,14 +367,14 @@
     0
    ],
    "UpperArm_R": [
-    0,
-    60,
-    -45
+    26,
+    35,
+    -65
    ],
    "ForeArm_R": [
-    0,
-    -65,
-    -30
+    16,
+    -62,
+    12
    ],
    "Fingers_Proximal_R": [
     0,
@@ -409,7 +431,10 @@
    "Fingers_Proximal_L": 0.6,
    "Thumb_L": 0.85
   },
-  "erreur_cm": 0
+  "erreur_cm": 0,
+  "naturel_cm": 3.3,
+  "vue": 60,
+  "lever": 0
  },
  "momtongmakki": {
   "pose": {
@@ -429,14 +454,14 @@
     -20
    ],
    "UpperArm_R": [
-    0,
-    60,
-    -45
+    26,
+    35,
+    -65
    ],
    "ForeArm_R": [
-    0,
-    -65,
-    -30
+    16,
+    -62,
+    12
    ],
    "UpperArm_L": [
     30,
@@ -500,7 +525,10 @@
    "Fingers_Proximal_L": 0.6,
    "Thumb_L": 0.85
   },
-  "erreur_cm": 3
+  "erreur_cm": 3,
+  "naturel_cm": 3.3,
+  "vue": 60,
+  "lever": 0
  },
  "jireugi": {
   "pose": {
@@ -520,24 +548,24 @@
     -20
    ],
    "UpperArm_R": [
-    0,
-    60,
-    -45
+    26,
+    35,
+    -65
    ],
    "ForeArm_R": [
-    0,
-    -65,
-    -30
+    16,
+    -62,
+    12
    ],
    "UpperArm_L": [
-    54,
-    86,
-    60
+    40,
+    68,
+    66
    ],
    "ForeArm_L": [
-    -29,
-    -39,
-    -24
+    19,
+    -30,
+    0
    ],
    "Fingers_Proximal_R": [
     0,
@@ -590,7 +618,10 @@
    "Fingers_Proximal_L": 0.6,
    "Thumb_L": 0.85
   },
-  "erreur_cm": 10.6
+  "erreur_cm": 12.2,
+  "naturel_cm": 3.3,
+  "vue": 60,
+  "lever": 0
  },
  "apchagi": {
   "pose": {
@@ -679,7 +710,10 @@
    "Fingers_Proximal_L": 0.6,
    "Thumb_L": 0.85
   },
-  "erreur_cm": 0
+  "erreur_cm": 0,
+  "naturel_cm": 0,
+  "vue": 60,
+  "lever": 0
  },
  "olgulmakki": {
   "pose": {
@@ -699,24 +733,24 @@
     -20
    ],
    "UpperArm_R": [
-    0,
-    60,
-    -45
+    26,
+    35,
+    -65
    ],
    "ForeArm_R": [
-    0,
-    -65,
-    -30
+    16,
+    -62,
+    12
    ],
    "UpperArm_L": [
-    -34,
-    -6,
-    110
+    -41,
+    15,
+    109
    ],
    "ForeArm_L": [
-    37,
-    38,
-    16
+    30,
+    30,
+    -1
    ],
    "Fingers_Proximal_R": [
     0,
@@ -773,7 +807,10 @@
    "Fingers_Proximal_L": 0.6,
    "Thumb_L": 0.85
   },
-  "erreur_cm": 0
+  "erreur_cm": 0,
+  "naturel_cm": 4.1,
+  "vue": 60,
+  "lever": 0
  },
  "olguljireugi": {
   "pose": {
@@ -793,24 +830,24 @@
     -42
    ],
    "UpperArm_R": [
-    0,
-    60,
-    -45
+    26,
+    35,
+    -65
    ],
    "ForeArm_R": [
-    0,
-    -65,
-    -30
+    16,
+    -62,
+    12
    ],
    "UpperArm_L": [
-    31,
-    130,
-    58
+    29,
+    100,
+    50
    ],
    "ForeArm_L": [
-    -126,
-    34,
-    -34
+    -85,
+    27,
+    -8
    ],
    "Fingers_Proximal_R": [
     0,
@@ -863,49 +900,62 @@
    "Fingers_Proximal_L": 0.6,
    "Thumb_L": 0.85
   },
-  "erreur_cm": 10.4
+  "erreur_cm": 17.2,
+  "naturel_cm": 3.3,
+  "vue": 60,
+  "lever": 0
  },
  "dwitkubi": {
   "pose": {
    "UpperArm_L": [
-    0,
-    -60,
-    -45
+    11,
+    -63,
+    -36
    ],
    "ForeArm_L": [
-    0,
-    65,
-    -30
+    -20,
+    69,
+    -15
    ],
    "UpperArm_R": [
-    0,
-    60,
-    -45
+    26,
+    35,
+    -65
    ],
    "ForeArm_R": [
-    0,
-    -65,
-    -30
+    16,
+    -62,
+    12
    ],
    "Thigh_L": [
-    0,
+    2,
     0,
     37
    ],
    "Shin_L": [
-    16,
-    -10,
-    -13
+    -15,
+    0,
+    -16
+   ],
+   "Foot_L": [
+    -11,
+    0,
+    -17
    ],
    "Thigh_R": [
-    -62,
-    0,
-    -22
+    22,
+    -21,
+    0
    ],
    "Shin_R": [
-    -55,
-    9,
-    54
+    31,
+    0,
+    -49
+   ],
+   "Foot_R": [
+    6,
+    -34,
+    29
    ],
    "Fingers_Proximal_R": [
     0,
@@ -953,29 +1003,42 @@
    "Fingers_Proximal_L": 0.6,
    "Thumb_L": 0.85
   },
-  "erreur_cm": 10.6
+  "erreur_cm": 8.5,
+  "naturel_cm": 3.8,
+  "vue": 60,
+  "lever": 0
  },
  "sonnalmakki": {
   "pose": {
    "Thigh_L": [
-    0,
+    2,
     0,
     37
    ],
    "Shin_L": [
-    16,
-    -10,
-    -13
+    -15,
+    0,
+    -16
+   ],
+   "Foot_L": [
+    -11,
+    0,
+    -17
    ],
    "Thigh_R": [
-    -62,
-    0,
-    -22
+    22,
+    -21,
+    0
    ],
    "Shin_R": [
-    -55,
-    9,
-    54
+    31,
+    0,
+    -49
+   ],
+   "Foot_R": [
+    6,
+    -34,
+    29
    ],
    "UpperArm_L": [
     6,
@@ -990,12 +1053,12 @@
    "UpperArm_R": [
     -28,
     32,
-    30
+    31
    ],
    "ForeArm_R": [
-    5,
-    -40,
-    27
+    -34,
+    -47,
+    0
    ]
   },
   "muscles": [
@@ -1012,7 +1075,10 @@
    292
   ],
   "echelle": {},
-  "erreur_cm": 10.6
+  "erreur_cm": 8.5,
+  "naturel_cm": 0,
+  "vue": 60,
+  "lever": 0
  },
  "sonnalchigi": {
   "pose": {
@@ -1032,24 +1098,24 @@
     -42
    ],
    "UpperArm_R": [
-    0,
-    60,
-    -45
+    26,
+    35,
+    -65
    ],
    "ForeArm_R": [
-    0,
-    -65,
-    -30
+    16,
+    -62,
+    12
    ],
    "UpperArm_L": [
-    30,
-    76,
-    44
+    28,
+    75,
+    45
    ],
    "ForeArm_L": [
-    -61,
-    29,
-    -14
+    -73,
+    31,
+    -6
    ],
    "Fingers_Proximal_R": [
     0,
@@ -1085,7 +1151,10 @@
    "Fingers_Proximal_R": 0.6,
    "Thumb_R": 0.85
   },
-  "erreur_cm": 8.9
+  "erreur_cm": 9,
+  "naturel_cm": 3.3,
+  "vue": 60,
+  "lever": 0
  },
  "yeopchagi": {
   "pose": {
@@ -1180,6 +1249,7 @@
    "Thumb_L": 0.85
   },
   "erreur_cm": 0,
+  "naturel_cm": 0,
   "vue": 0,
   "lever": 0
  },
@@ -1201,24 +1271,24 @@
     -42
    ],
    "UpperArm_L": [
-    30,
-    10,
-    81
+    28,
+    2,
+    82
    ],
    "ForeArm_L": [
-    -22,
-    -24,
-    -22
+    4,
+    -31,
+    -6
    ],
    "UpperArm_R": [
-    -13,
-    40,
+    -16,
+    38,
     39
    ],
    "ForeArm_R": [
-    -23,
-    -20,
-    44
+    -75,
+    -43,
+    8
    ]
   },
   "muscles": [
@@ -1236,7 +1306,8 @@
    344
   ],
   "echelle": {},
-  "erreur_cm": 3.3,
+  "erreur_cm": 3.6,
+  "naturel_cm": 0,
   "vue": 60,
   "lever": 0
  },
@@ -1258,24 +1329,24 @@
     -20
    ],
    "UpperArm_R": [
-    0,
-    60,
-    -45
+    26,
+    35,
+    -65
    ],
    "ForeArm_R": [
-    0,
-    -65,
-    -30
+    16,
+    -62,
+    12
    ],
    "UpperArm_L": [
-    20,
-    66,
-    60
+    15,
+    61,
+    64
    ],
    "ForeArm_L": [
-    -17,
-    31,
-    -52
+    -77,
+    55,
+    -2
    ],
    "Fingers_Proximal_R": [
     0,
@@ -1325,7 +1396,8 @@
    "Fingers_Proximal_L": 0.6,
    "Thumb_L": 0.85
   },
-  "erreur_cm": 3.6,
+  "erreur_cm": 4.2,
+  "naturel_cm": 3.3,
   "vue": 60,
   "lever": 0
  },
@@ -1347,24 +1419,24 @@
     -42
    ],
    "UpperArm_R": [
-    0,
-    60,
-    -45
+    26,
+    35,
+    -65
    ],
    "ForeArm_R": [
-    0,
-    -65,
-    -30
+    16,
+    -62,
+    12
    ],
    "UpperArm_L": [
-    -16,
-    -116,
-    47
+    31,
+    -21,
+    110
    ],
    "ForeArm_L": [
-    94,
-    153,
-    38
+    55,
+    80,
+    24
    ],
    "Fingers_Proximal_R": [
     0,
@@ -1413,7 +1485,8 @@
    "Fingers_Proximal_L": 0.6,
    "Thumb_L": 0.85
   },
-  "erreur_cm": 7.2,
+  "erreur_cm": 5,
+  "naturel_cm": 3.3,
   "vue": 60,
   "lever": 0
  },
@@ -1435,24 +1508,24 @@
     -42
    ],
    "UpperArm_R": [
-    0,
-    60,
-    -45
+    26,
+    35,
+    -65
    ],
    "ForeArm_R": [
-    0,
-    -65,
-    -30
+    16,
+    -62,
+    12
    ],
    "UpperArm_L": [
-    29,
-    103,
-    52
+    23,
+    97,
+    58
    ],
    "ForeArm_L": [
-    14,
-    5,
-    -7
+    -25,
+    11,
+    -4
    ],
    "Fingers_Proximal_R": [
     0,
@@ -1503,21 +1576,22 @@
    "Fingers_Proximal_L": 0.6,
    "Thumb_L": 0.85
   },
-  "erreur_cm": 3.9,
+  "erreur_cm": 4.5,
+  "naturel_cm": 3.3,
   "vue": 60,
   "lever": 0
  },
  "dwikkoa": {
   "pose": {
    "UpperArm_R": [
-    0,
-    60,
-    -45
+    26,
+    35,
+    -65
    ],
    "ForeArm_R": [
-    0,
-    -65,
-    -30
+    16,
+    -62,
+    12
    ],
    "Thigh_L": [
     8,
@@ -1530,24 +1604,24 @@
     -11
    ],
    "Thigh_R": [
-    33,
-    30,
+    34,
+    29,
     0
    ],
    "Shin_R": [
-    -2,
-    -33,
-    -30
+    -37,
+    -6,
+    -42
    ],
    "UpperArm_L": [
-    20,
-    66,
-    60
+    15,
+    61,
+    64
    ],
    "ForeArm_L": [
-    -17,
-    31,
-    -52
+    -77,
+    55,
+    -2
    ],
    "Fingers_Proximal_R": [
     0,
@@ -1608,7 +1682,8 @@
    "Fingers_Proximal_L": 0.6,
    "Thumb_L": 0.85
   },
-  "erreur_cm": 3.6,
+  "erreur_cm": 4.2,
+  "naturel_cm": 3.3,
   "vue": 40,
   "lever": 0
  },
@@ -1644,20 +1719,20 @@
     -100,
     0
    ],
-   "Thigh_R": [
-    0,
-    -55,
-    88
-   ],
-   "Shin_R": [
-    0,
-    0,
-    -5
-   ],
    "Spine_Lower": [
     0,
     -16,
     -8
+   ],
+   "Thigh_R": [
+    -4,
+    -44,
+    81
+   ],
+   "Shin_R": [
+    10,
+    -7,
+    5
    ],
    "Fingers_Proximal_R": [
     0,
@@ -1704,7 +1779,8 @@
    "Fingers_Proximal_L": 0.6,
    "Thumb_L": 0.85
   },
-  "erreur_cm": 0,
+  "erreur_cm": 5,
+  "naturel_cm": 0,
   "vue": 55,
   "lever": 0
  },
@@ -1726,14 +1802,14 @@
     -42
    ],
    "UpperArm_R": [
-    0,
-    60,
-    -45
+    26,
+    35,
+    -65
    ],
    "ForeArm_R": [
-    0,
-    -65,
-    -30
+    16,
+    -62,
+    12
    ],
    "UpperArm_L": [
     -26,
@@ -1796,30 +1872,41 @@
    "Thumb_L": 0.85
   },
   "erreur_cm": 2.7,
+  "naturel_cm": 3.3,
   "vue": 40,
   "lever": 0
  },
  "beom": {
   "pose": {
    "Thigh_R": [
-    83,
-    20,
-    0
+    19,
+    8,
+    17
    ],
    "Shin_R": [
-    0,
-    -39,
-    0
+    -8,
+    -6,
+    -33
+   ],
+   "Foot_R": [
+    24,
+    -12,
+    27
    ],
    "Thigh_L": [
-    5,
+    6,
     0,
-    34
+    31
    ],
    "Shin_L": [
-    -48,
-    9,
-    -12
+    -20,
+    1,
+    -9
+   ],
+   "Foot_L": [
+    -15,
+    0,
+    -18
    ],
    "UpperArm_L": [
     30,
@@ -1832,14 +1919,14 @@
     0
    ],
    "UpperArm_R": [
-    -28,
-    21,
-    -12
+    -60,
+    26,
+    0
    ],
    "ForeArm_R": [
-    34,
-    -10,
-    39
+    8,
+    -33,
+    0
    ],
    "Fingers_Proximal_R": [
     0,
@@ -1867,51 +1954,62 @@
    "Fingers_Proximal_R": 0.6,
    "Thumb_R": 0.85
   },
-  "erreur_cm": 3.1,
+  "erreur_cm": 2.6,
+  "naturel_cm": 0,
   "vue": 60,
   "lever": 0
  },
  "juchum": {
   "pose": {
-   "Thigh_L": [
-    -19,
-    17,
-    44
-   ],
-   "Shin_L": [
-    -41,
-    30,
-    -54
-   ],
-   "Thigh_R": [
-    19,
-    -17,
-    44
-   ],
-   "Shin_R": [
-    41,
-    -30,
-    -54
-   ],
    "UpperArm_L": [
-    0,
-    -60,
-    -45
+    11,
+    -63,
+    -36
    ],
    "ForeArm_L": [
-    0,
-    65,
-    -30
+    -20,
+    69,
+    -15
    ],
    "UpperArm_R": [
-    0,
-    60,
-    -45
+    26,
+    35,
+    -65
    ],
    "ForeArm_R": [
+    16,
+    -62,
+    12
+   ],
+   "Thigh_L": [
+    -36,
     0,
-    -65,
-    -30
+    46
+   ],
+   "Shin_L": [
+    6,
+    -4,
+    -57
+   ],
+   "Foot_L": [
+    -24,
+    -29,
+    1
+   ],
+   "Thigh_R": [
+    36,
+    0,
+    46
+   ],
+   "Shin_R": [
+    -6,
+    4,
+    -57
+   ],
+   "Foot_R": [
+    24,
+    29,
+    1
    ],
    "Fingers_Proximal_R": [
     0,
@@ -1968,41 +2066,52 @@
    "Fingers_Proximal_L": 0.6,
    "Thumb_L": 0.85
   },
-  "erreur_cm": 0,
+  "erreur_cm": 2.9,
+  "naturel_cm": 3.8,
   "vue": 0,
   "lever": 0
  },
  "batangson": {
   "pose": {
    "UpperArm_R": [
-    0,
-    60,
-    -45
+    26,
+    35,
+    -65
    ],
    "ForeArm_R": [
-    0,
-    -65,
-    -30
+    16,
+    -62,
+    12
    ],
    "Thigh_R": [
-    83,
-    20,
-    0
+    19,
+    8,
+    17
    ],
    "Shin_R": [
-    0,
-    -39,
-    0
+    -8,
+    -6,
+    -33
+   ],
+   "Foot_R": [
+    24,
+    -12,
+    27
    ],
    "Thigh_L": [
-    5,
+    6,
     0,
-    34
+    31
    ],
    "Shin_L": [
-    -48,
-    9,
-    -12
+    -20,
+    1,
+    -9
+   ],
+   "Foot_L": [
+    -15,
+    0,
+    -18
    ],
    "UpperArm_L": [
     58,
@@ -2048,6 +2157,7 @@
    "Thumb_R": 0.85
   },
   "erreur_cm": 3.6,
+  "naturel_cm": 3.3,
   "vue": 60,
   "lever": 0
  },
@@ -2156,6 +2266,7 @@
    "Thumb_L": 0.85
   },
   "erreur_cm": 2.7,
+  "naturel_cm": 0,
   "vue": 20,
   "lever": 0
  },
@@ -2183,23 +2294,23 @@
    ],
    "UpperArm_L": [
     30,
-    9,
+    10,
     52
    ],
    "ForeArm_L": [
-    20,
-    11,
-    25
+    70,
+    26,
+    7
    ],
    "UpperArm_R": [
     -30,
-    -9,
+    -10,
     52
    ],
    "ForeArm_R": [
-    -20,
-    -11,
-    25
+    -70,
+    -26,
+    7
    ]
   },
   "muscles": [
@@ -2211,7 +2322,8 @@
    252
   ],
   "echelle": {},
-  "erreur_cm": 2.3,
+  "erreur_cm": 3.1,
+  "naturel_cm": 0,
   "vue": -50,
   "lever": 0
  },
@@ -2303,30 +2415,41 @@
    "Thumb_L": 0.85
   },
   "erreur_cm": 0,
+  "naturel_cm": 0,
   "vue": -60,
   "lever": 0.35
  },
  "oesanteul": {
   "pose": {
    "Thigh_L": [
-    -19,
-    17,
-    44
+    -36,
+    0,
+    46
    ],
    "Shin_L": [
-    -41,
-    30,
-    -54
+    6,
+    -4,
+    -57
+   ],
+   "Foot_L": [
+    -24,
+    -29,
+    1
    ],
    "Thigh_R": [
-    19,
-    -17,
-    44
+    36,
+    0,
+    46
    ],
    "Shin_R": [
-    41,
-    -30,
-    -54
+    -6,
+    4,
+    -57
+   ],
+   "Foot_R": [
+    24,
+    29,
+    1
    ],
    "UpperArm_L": [
     27,
@@ -2339,14 +2462,14 @@
     0
    ],
    "UpperArm_R": [
-    25,
-    -68,
-    30
+    58,
+    -49,
+    60
    ],
    "ForeArm_R": [
-    7,
-    -39,
-    -54
+    50,
+    -49,
+    0
    ],
    "Fingers_Proximal_L": [
     0,
@@ -2398,31 +2521,42 @@
    "Fingers_Proximal_L": 0.6,
    "Thumb_L": 0.85
   },
-  "erreur_cm": 3.4,
+  "erreur_cm": 3.8,
+  "naturel_cm": 0,
   "vue": 0,
   "lever": 0
  },
  "kodureo": {
   "pose": {
    "Thigh_L": [
-    0,
+    2,
     0,
     37
    ],
    "Shin_L": [
-    16,
-    -10,
-    -13
+    -15,
+    0,
+    -16
+   ],
+   "Foot_L": [
+    -11,
+    0,
+    -17
    ],
    "Thigh_R": [
-    -62,
-    0,
-    -22
+    22,
+    -21,
+    0
    ],
    "Shin_R": [
-    -55,
-    9,
-    54
+    31,
+    0,
+    -49
+   ],
+   "Foot_R": [
+    6,
+    -34,
+    29
    ],
    "UpperArm_L": [
     -4,
@@ -2435,14 +2569,14 @@
     0
    ],
    "UpperArm_R": [
-    -22,
-    67,
-    30
+    -60,
+    41,
+    64
    ],
    "ForeArm_R": [
-    -65,
-    -31,
-    28
+    50,
+    20,
+    7
    ],
    "Fingers_Proximal_R": [
     0,
@@ -2505,7 +2639,8 @@
    "Fingers_Proximal_L": 0.6,
    "Thumb_L": 0.85
   },
-  "erreur_cm": 10.6,
+  "erreur_cm": 8.5,
+  "naturel_cm": 0,
   "vue": 40,
   "lever": 0
  },
@@ -2527,24 +2662,24 @@
     -42
    ],
    "UpperArm_R": [
-    0,
-    60,
-    -45
+    26,
+    35,
+    -65
    ],
    "ForeArm_R": [
-    0,
-    -65,
-    -30
+    16,
+    -62,
+    12
    ],
    "UpperArm_L": [
-    -49,
-    -99,
-    30
+    -8,
+    -93,
+    57
    ],
    "ForeArm_L": [
-    73,
-    11,
-    49
+    85,
+    32,
+    8
    ],
    "Fingers_Proximal_R": [
     0,
@@ -2580,7 +2715,8 @@
    "Fingers_Proximal_R": 0.6,
    "Thumb_R": 0.85
   },
-  "erreur_cm": 4.7,
+  "erreur_cm": 10.7,
+  "naturel_cm": 3.3,
   "vue": 60,
   "lever": 0
  },
@@ -2602,24 +2738,24 @@
     -42
    ],
    "UpperArm_R": [
-    0,
-    60,
-    -45
+    26,
+    35,
+    -65
    ],
    "ForeArm_R": [
-    0,
-    -65,
-    -30
+    16,
+    -62,
+    12
    ],
    "UpperArm_L": [
-    30,
-    -2,
-    61
+    34,
+    6,
+    52
    ],
    "ForeArm_L": [
-    60,
-    -5,
-    32
+    86,
+    9,
+    7
    ],
    "Fingers_Proximal_R": [
     0,
@@ -2653,7 +2789,8 @@
    "Fingers_Proximal_R": 0.6,
    "Thumb_R": 0.85
   },
-  "erreur_cm": 3.2,
+  "erreur_cm": 7,
+  "naturel_cm": 3.3,
   "vue": 60,
   "lever": 0
  },
@@ -2670,14 +2807,14 @@
     -18
    ],
    "UpperArm_L": [
-    -34,
-    -6,
-    110
+    -41,
+    15,
+    109
    ],
    "ForeArm_L": [
-    37,
-    38,
-    16
+    30,
+    30,
+    -1
    ],
    "UpperArm_R": [
     0,
@@ -2690,14 +2827,14 @@
     0
    ],
    "Thigh_R": [
-    107,
-    22,
-    34
+    49,
+    -20,
+    36
    ],
    "Shin_R": [
-    -50,
-    131,
-    -56
+    42,
+    3,
+    -116
    ],
    "Fingers_Proximal_R": [
     0,
@@ -2747,7 +2884,8 @@
    "Fingers_Proximal_L": 0.6,
    "Thumb_L": 0.85
   },
-  "erreur_cm": 6.2,
+  "erreur_cm": 5.5,
+  "naturel_cm": 4.1,
   "vue": 20,
   "lever": 0
  },
@@ -2769,14 +2907,14 @@
     -42
    ],
    "UpperArm_L": [
-    -34,
-    -6,
-    110
+    -41,
+    15,
+    109
    ],
    "ForeArm_L": [
-    37,
-    38,
-    16
+    30,
+    30,
+    -1
    ],
    "UpperArm_R": [
     0,
@@ -2850,50 +2988,61 @@
    "Thumb_L": 0.85
   },
   "erreur_cm": 0,
+  "naturel_cm": 4.1,
   "vue": 30,
   "lever": 0
  },
  "santeul": {
   "pose": {
    "Thigh_L": [
-    -19,
-    17,
-    44
+    -36,
+    0,
+    46
    ],
    "Shin_L": [
-    -41,
-    30,
-    -54
+    6,
+    -4,
+    -57
+   ],
+   "Foot_L": [
+    -24,
+    -29,
+    1
    ],
    "Thigh_R": [
-    19,
-    -17,
-    44
+    36,
+    0,
+    46
    ],
    "Shin_R": [
-    41,
-    -30,
-    -54
+    -6,
+    4,
+    -57
+   ],
+   "Foot_R": [
+    24,
+    29,
+    1
    ],
    "UpperArm_L": [
-    -60,
-    22,
-    48
+    -43,
+    37,
+    39
    ],
    "ForeArm_L": [
-    10,
-    34,
-    -34
+    -52,
+    57,
+    -8
    ],
    "UpperArm_R": [
-    60,
-    -22,
-    48
+    43,
+    -37,
+    39
    ],
    "ForeArm_R": [
-    -10,
-    -34,
-    -34
+    52,
+    -57,
+    -8
    ],
    "Fingers_Proximal_R": [
     0,
@@ -2956,7 +3105,8 @@
    "Fingers_Proximal_L": 0.6,
    "Thumb_L": 0.85
   },
-  "erreur_cm": 3,
+  "erreur_cm": 3.4,
+  "naturel_cm": 0,
   "vue": 0,
   "lever": 0
  },
@@ -3044,6 +3194,7 @@
    "Thumb_L": 0.85
   },
   "erreur_cm": 3.2,
+  "naturel_cm": 0,
   "vue": 0,
   "lever": 0
  },
@@ -3065,24 +3216,24 @@
     -42
    ],
    "UpperArm_R": [
-    34,
-    6,
-    110
+    41,
+    -15,
+    109
    ],
    "ForeArm_R": [
-    -37,
-    -38,
-    16
+    -30,
+    -30,
+    -1
    ],
    "UpperArm_L": [
-    30,
-    76,
-    44
+    28,
+    75,
+    45
    ],
    "ForeArm_L": [
-    -61,
-    29,
-    -14
+    -73,
+    31,
+    -6
    ],
    "Fingers_Proximal_R": [
     0,
@@ -3130,36 +3281,38 @@
    "Fingers_Proximal_R": 0.6,
    "Thumb_R": 0.85
   },
-  "erreur_cm": 8.9,
+  "erreur_cm": 9,
+  "naturel_cm": 4.1,
   "vue": 45,
   "lever": 0
  },
  "gyeopson": {
   "pose": {
    "UpperArm_L": [
-    31,
-    -26,
-    30
+    36,
+    -24,
+    31
    ],
    "ForeArm_L": [
-    -24,
-    0,
-    36
+    43,
+    31,
+    7
    ],
    "UpperArm_R": [
-    -31,
-    26,
-    30
+    -36,
+    24,
+    31
    ],
    "ForeArm_R": [
-    24,
-    0,
-    36
+    -43,
+    -31,
+    7
    ]
   },
   "muscles": [],
   "echelle": {},
-  "erreur_cm": 2.3,
+  "erreur_cm": 2.5,
+  "naturel_cm": 0,
   "vue": 30,
   "lever": 0
  },
@@ -3257,6 +3410,7 @@
    "Thumb_L": 0.85
   },
   "erreur_cm": 0,
+  "naturel_cm": 0,
   "vue": 80,
   "lever": 0
  },
@@ -3353,6 +3507,7 @@
    "Thumb_L": 0.85
   },
   "erreur_cm": 0,
+  "naturel_cm": 0,
   "vue": 80,
   "lever": 0
  },
@@ -3452,6 +3607,7 @@
    "Thumb_L": 0.85
   },
   "erreur_cm": 0,
+  "naturel_cm": 0,
   "vue": 40,
   "lever": 0
  },
@@ -3548,6 +3704,7 @@
    "Thumb_L": 0.85
   },
   "erreur_cm": 0,
+  "naturel_cm": 0,
   "vue": 90,
   "lever": 0
  },
@@ -3594,6 +3751,7 @@
   ],
   "echelle": {},
   "erreur_cm": 2.1,
+  "naturel_cm": 0,
   "vue": 0,
   "lever": 0
  },
@@ -3615,24 +3773,24 @@
     -42
    ],
    "UpperArm_L": [
-    -34,
-    -6,
-    110
+    -41,
+    15,
+    109
    ],
    "ForeArm_L": [
-    37,
-    38,
-    16
+    30,
+    30,
+    -1
    ],
    "UpperArm_R": [
     13,
-    78,
+    80,
     60
    ],
    "ForeArm_R": [
-    -25,
-    21,
-    21
+    19,
+    29,
+    0
    ],
    "Fingers_Proximal_L": [
     0,
@@ -3673,6 +3831,7 @@
    "Thumb_L": 0.85
   },
   "erreur_cm": 3.5,
+  "naturel_cm": 4.1,
   "vue": 50,
   "lever": 0
  },
@@ -3769,6 +3928,7 @@
    "Thumb_L": 0.85
   },
   "erreur_cm": 0,
+  "naturel_cm": 0,
   "vue": 20,
   "lever": 0
  },
@@ -3865,6 +4025,7 @@
    "Thumb_L": 0.85
   },
   "erreur_cm": 0,
+  "naturel_cm": 0,
   "vue": 160,
   "lever": 0
  },
@@ -3961,6 +4122,7 @@
    "Thumb_L": 0.85
   },
   "erreur_cm": 0,
+  "naturel_cm": 0,
   "vue": 0,
   "lever": 0.35
  }

@@ -4,13 +4,17 @@
 // Calculateur d'angles : cherche les rotations d'une chaîne d'os pour amener des articulations sur des cibles.
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { depassement } from './anatomie.js';
 const P = new URLSearchParams(location.search);
 new GLTFLoader().load('corps-homme.glb', g => {
   const o = g.scene; const os = {}; o.traverse(n => { if (n.isBone) os[n.name] = n; });
   const repos = {}; for (const k in os) repos[k] = os[k].quaternion.clone();
   const base = JSON.parse(P.get('pose') || '{}');
   const os_libres = JSON.parse(P.get('libres'));      // ex. ["UpperArm_L","ForeArm_L"]
-  const cibles = JSON.parse(P.get('cibles'));         // ex. {"ForeArm_L":[x,y,z],"Hand_L":[x,y,z]}
+  const cibles = JSON.parse(P.get('cibles') || '{}'); // ex. {"ForeArm_L":[x,y,z],"Hand_L":[x,y,z]}
+  const directions = JSON.parse(P.get('directions') || '{}'); // ex. {"Foot_L":[0,0,1]} : le pied regarde devant
+  const garder = JSON.parse(P.get('garder') || '[]');     // os dont on garde la place actuelle (ex. coude, poignet)
+  const orienter = JSON.parse(P.get('orienter') || '[]'); // os dont on garde l'orientation actuelle (ex. poing, pied)
   const angles = {}; for (const b of os_libres) angles[b] = (base[b] || [0, 0, 0]).slice();
   const appliquer = () => {
     for (const k in os) os[k].quaternion.copy(repos[k]);
@@ -19,15 +23,37 @@ new GLTFLoader().load('corps-homme.glb', g => {
     o.updateMatrixWorld(true);
   };
   const v = new THREE.Vector3();
+  appliquer();
+  for (const k of garder) cibles[k] = os[k].getWorldPosition(new THREE.Vector3()).toArray();
+  const orientations = Object.fromEntries(orienter.map(k => [k, os[k].getWorldQuaternion(new THREE.Quaternion())]));
   const erreur = () => { appliquer(); let e = 0; for (const [k, t] of Object.entries(cibles)) { os[k].getWorldPosition(v); e += v.distanceToSquared(new THREE.Vector3(...t)); }
-    for (const b of os_libres) for (const a of angles[b]) e += 1e-7 * a * a; return e; };
-  let meilleur = erreur();
-  for (const pas of [30, 15, 8, 4, 2, 1]) {
-    let mieux = true;
-    while (mieux) { mieux = false;
-      for (const b of os_libres) for (let i = 0; i < 3; i++) for (const s of [pas, -pas]) {
-        angles[b][i] += s; const e = erreur(); if (e < meilleur - 1e-9) { meilleur = e; mieux = true; } else angles[b][i] -= s; } }
-  }
+    for (const b of os_libres) for (const a of angles[b]) e += 1e-7 * a * a;
+    // Un vrai corps : pas de membre vrillé ni plié au-delà de ses limites (anatomie.js)
+    e += 1e-3 * depassement(angles, 3);
+    // Direction voulue d'un os (axe X local = sens du membre, ex. pied vers les orteils)
+    for (const [k, d] of Object.entries(directions)) { const q = new THREE.Quaternion(); os[k].getWorldQuaternion(q);
+      e += 0.1 * (1 - new THREE.Vector3(1, 0, 0).applyQuaternion(q).dot(new THREE.Vector3(...d).normalize())); }
+    for (const [k, q0] of Object.entries(orientations)) { const q = new THREE.Quaternion(); os[k].getWorldQuaternion(q);
+      e += 0.05 * (1 - q.dot(q0) ** 2); }
+    return e; };
+  // Recherche pas à pas, depuis plusieurs départs (angles actuels, zéro, puis au hasard) : on garde le meilleur
+  const chercher = () => {
+    let meilleur = erreur();
+    for (const pas of [30, 15, 8, 4, 2, 1]) {
+      let mieux = true;
+      while (mieux) { mieux = false;
+        for (const b of os_libres) for (let i = 0; i < 3; i++) for (const s of [pas, -pas]) {
+          angles[b][i] += s; const e = erreur(); if (e < meilleur - 1e-9) { meilleur = e; mieux = true; } else angles[b][i] -= s; } }
+    }
+    return meilleur;
+  };
+  let hasard = 12345; const aleatoire = () => ((hasard = (hasard * 16807) % 2147483647) / 2147483647) * 180 - 90;
+  const departs = [Object.fromEntries(os_libres.map(b => [b, angles[b].slice()])), Object.fromEntries(os_libres.map(b => [b, [0, 0, 0]]))];
+  for (let n = 0; n < (+P.get('essais') || 0); n++) departs.push(Object.fromEntries(os_libres.map(b => [b, [aleatoire(), aleatoire(), aleatoire()]])));
+  let meilleur = Infinity, meilleursAngles = null;
+  for (const d of departs) { for (const b of os_libres) angles[b] = d[b].slice(); const e = chercher();
+    if (e < meilleur) { meilleur = e; meilleursAngles = Object.fromEntries(os_libres.map(b => [b, angles[b].slice()])); } }
+  for (const b of os_libres) angles[b] = meilleursAngles[b];
   erreur();
   const pos = {}; for (const k of Object.keys(cibles)) { os[k].getWorldPosition(v); pos[k] = v.toArray().map(x => +x.toFixed(3)); }
   for (const b of os_libres) angles[b] = angles[b].map(Math.round);

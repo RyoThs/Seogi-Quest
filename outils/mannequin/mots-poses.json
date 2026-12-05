@@ -196,7 +196,8 @@
    "ik": [
     {
      "libres": [
-      "Thigh_L"
+      "Thigh_L",
+      "Foot_L"
      ],
      "cibles": {
       "Foot_L": [
@@ -204,17 +205,32 @@
        0.07,
        0.02
       ]
+     },
+     "directions": {
+      "Foot_L": [
+       0,
+       0,
+       1
+      ]
      }
     },
     {
      "libres": [
-      "Thigh_R"
+      "Thigh_R",
+      "Foot_R"
      ],
      "cibles": {
       "Foot_R": [
        -0.07,
        0.07,
        0.02
+      ]
+     },
+     "directions": {
+      "Foot_R": [
+       0,
+       0,
+       1
       ]
      }
     },
@@ -495,8 +511,7 @@
      "libres": [
       "Thigh_L",
       "Shin_L",
-      "Thigh_R",
-      "Shin_R"
+      "Foot_L"
      ],
      "cibles": {
       "Shin_L": [
@@ -508,7 +523,23 @@
        0.14,
        0.25,
        0.42
-      ],
+      ]
+     },
+     "directions": {
+      "Foot_L": [
+       0,
+       0,
+       1
+      ]
+     }
+    },
+    {
+     "libres": [
+      "Thigh_R",
+      "Shin_R",
+      "Foot_R"
+     ],
+     "cibles": {
       "Shin_R": [
        -0.24,
        0.58,
@@ -518,6 +549,13 @@
        -0.16,
        0.25,
        -0.25
+      ]
+     },
+     "directions": {
+      "Foot_R": [
+       -1,
+       0,
+       0
       ]
      }
     }
@@ -540,8 +578,7 @@
      "libres": [
       "Thigh_L",
       "Shin_L",
-      "Thigh_R",
-      "Shin_R"
+      "Foot_L"
      ],
      "cibles": {
       "Shin_L": [
@@ -553,7 +590,23 @@
        0.14,
        0.25,
        0.42
-      ],
+      ]
+     },
+     "directions": {
+      "Foot_L": [
+       0,
+       0,
+       1
+      ]
+     }
+    },
+    {
+     "libres": [
+      "Thigh_R",
+      "Shin_R",
+      "Foot_R"
+     ],
+     "cibles": {
       "Shin_R": [
        -0.24,
        0.58,
@@ -563,6 +616,13 @@
        -0.16,
        0.25,
        -0.25
+      ]
+     },
+     "directions": {
+      "Foot_R": [
+       -1,
+       0,
+       0
       ]
      }
     },
@@ -925,18 +985,27 @@
     "gardeG",
     "gardeD"
    ],
-   "ik": [],
+   "ik": [
+    {
+     "libres": [
+      "Thigh_R",
+      "Shin_R"
+     ],
+     "cibles": {
+      "Shin_R": [
+       -0.119,
+       0.972,
+       0.431
+      ],
+      "Foot_R": [
+       -0.211,
+       0.97,
+       0.868
+      ]
+     }
+    }
+   ],
    "extra": {
-    "Thigh_R": [
-     0,
-     -55,
-     88
-    ],
-    "Shin_R": [
-     0,
-     0,
-     -5
-    ],
     "Spine_Lower": [
      0,
      -16,
@@ -998,7 +1067,8 @@
     {
      "libres": [
       "Thigh_R",
-      "Shin_R"
+      "Shin_R",
+      "Foot_R"
      ],
      "cibles": {
       "Shin_R": [
@@ -1011,12 +1081,20 @@
        0.13,
        0.04
       ]
+     },
+     "directions": {
+      "Foot_R": [
+       -0.5,
+       0,
+       0.866
+      ]
      }
     },
     {
      "libres": [
       "Thigh_L",
-      "Shin_L"
+      "Shin_L",
+      "Foot_L"
      ],
      "cibles": {
       "Shin_L": [
@@ -1028,6 +1106,13 @@
        0.13,
        0.18,
        0.4
+      ]
+     },
+     "directions": {
+      "Foot_L": [
+       0,
+       0,
+       1
       ]
      }
     },
@@ -1079,12 +1164,65 @@
    "vue": 60
   },
   "juchum": {
-   "jambes": "juchum",
+   "jambes": "debout",
    "bras": [
     "hancheG",
     "hancheD"
    ],
-   "ik": [],
+   "ik": [
+    {
+     "libres": [
+      "Thigh_L",
+      "Shin_L",
+      "Foot_L"
+     ],
+     "cibles": {
+      "Shin_L": [
+       0.315,
+       0.684,
+       0.275
+      ],
+      "Foot_L": [
+       0.299,
+       0.249,
+       0.179
+      ]
+     },
+     "directions": {
+      "Foot_L": [
+       0,
+       0,
+       1
+      ]
+     }
+    },
+    {
+     "libres": [
+      "Thigh_R",
+      "Shin_R",
+      "Foot_R"
+     ],
+     "cibles": {
+      "Shin_R": [
+       -0.315,
+       0.684,
+       0.275
+      ],
+      "Foot_R": [
+       -0.299,
+       0.249,
+       0.179
+      ]
+     },
+     "directions": {
+      "Foot_R": [
+       0,
+       0,
+       1
+      ]
+     }
+    }
+   ],
    "muscles": [
     [
      "Quadriceps",
@@ -1105,7 +1243,8 @@
     {
      "libres": [
       "Thigh_R",
-      "Shin_R"
+      "Shin_R",
+      "Foot_R"
      ],
      "cibles": {
       "Shin_R": [
@@ -1118,12 +1257,20 @@
        0.13,
        0.04
       ]
+     },
+     "directions": {
+      "Foot_R": [
+       -0.5,
+       0,
+       0.866
+      ]
      }
     },
     {
      "libres": [
       "Thigh_L",
-      "Shin_L"
+      "Shin_L",
+      "Foot_L"
      ],
      "cibles": {
       "Shin_L": [
@@ -1135,6 +1282,13 @@
        0.13,
        0.18,
        0.4
+      ]
+     },
+     "directions": {
+      "Foot_L": [
+       0,
+       0,
+       1
       ]
      }
     },
@@ -1313,9 +1467,61 @@
    "lever": 0.35
   },
   "oesanteul": {
-   "jambes": "juchum",
+   "jambes": "debout",
    "bras": [],
    "ik": [
+    {
+     "libres": [
+      "Thigh_L",
+      "Shin_L",
+      "Foot_L"
+     ],
+     "cibles": {
+      "Shin_L": [
+       0.315,
+       0.684,
+       0.275
+      ],
+      "Foot_L": [
+       0.299,
+       0.249,
+       0.179
+      ]
+     },
+     "directions": {
+      "Foot_L": [
+       0,
+       0,
+       1
+      ]
+     }
+    },
+    {
+     "libres": [
+      "Thigh_R",
+      "Shin_R",
+      "Foot_R"
+     ],
+     "cibles": {
+      "Shin_R": [
+       -0.315,
+       0.684,
+       0.275
+      ],
+      "Foot_R": [
+       -0.299,
+       0.249,
+       0.179
+      ]
+     },
+     "directions": {
+      "Foot_R": [
+       0,
+       0,
+       1
+      ]
+     }
+    },
     {
      "libres": [
       "UpperArm_L",
@@ -1374,8 +1580,7 @@
      "libres": [
       "Thigh_L",
       "Shin_L",
-      "Thigh_R",
-      "Shin_R"
+      "Foot_L"
      ],
      "cibles": {
       "Shin_L": [
@@ -1387,7 +1592,23 @@
        0.14,
        0.25,
        0.42
-      ],
+      ]
+     },
+     "directions": {
+      "Foot_L": [
+       0,
+       0,
+       1
+      ]
+     }
+    },
+    {
+     "libres": [
+      "Thigh_R",
+      "Shin_R",
+      "Foot_R"
+     ],
+     "cibles": {
       "Shin_R": [
        -0.24,
        0.58,
@@ -1397,6 +1618,13 @@
        -0.16,
        0.25,
        -0.25
+      ]
+     },
+     "directions": {
+      "Foot_R": [
+       -1,
+       0,
+       0
       ]
      }
     },
@@ -1543,7 +1771,8 @@
        0.52,
        0.08
       ]
-     }
+     },
+     "essais": 20
     }
    ],
    "extra": {
@@ -1619,9 +1848,61 @@
    "vue": 30
   },
   "santeul": {
-   "jambes": "juchum",
+   "jambes": "debout",
    "bras": [],
    "ik": [
+    {
+     "libres": [
+      "Thigh_L",
+      "Shin_L",
+      "Foot_L"
+     ],
+     "cibles": {
+      "Shin_L": [
+       0.315,
+       0.684,
+       0.275
+      ],
+      "Foot_L": [
+       0.299,
+       0.249,
+       0.179
+      ]
+     },
+     "directions": {
+      "Foot_L": [
+       0,
+       0,
+       1
+      ]
+     }
+    },
+    {
+     "libres": [
+      "Thigh_R",
+      "Shin_R",
+      "Foot_R"
+     ],
+     "cibles": {
+      "Shin_R": [
+       -0.315,
+       0.684,
+       0.275
+      ],
+      "Foot_R": [
+       -0.299,
+       0.249,
+       0.179
+      ]
+     },
+     "directions": {
+      "Foot_R": [
+       0,
+       0,
+       1
+      ]
+     }
+    },
     {
      "libres": [
       "UpperArm_L",
